@@ -432,6 +432,30 @@
       .leak-item__fig{font-size:17px}
       .patent{font-size:13px}
     }
+    /* Slide 2 as an infographic: one pictogram per row (Nikola review, 2026-12-04) */
+    .leak-item--vis{padding-left:0;gap:24px;justify-content:flex-start}
+    .leak-item--vis::before{display:none}
+    .leak-vis{flex:none;width:210px;height:118px;display:block}
+    .leak-vis svg{width:100%;height:100%;display:block;overflow:visible}
+    .leak-item--vis .leak-item__txt{flex:1 1 auto;min-width:0}
+    .lv-frame{fill:rgba(0,0,0,.28);stroke:rgba(220,229,244,.22);stroke-width:1.5}
+    .lv-stroke{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .lv-base{fill:none;stroke:rgba(220,229,244,.35);stroke-width:1.5}
+    .lv-dash{fill:none;stroke:var(--sky);stroke-width:1.5;stroke-dasharray:4 4}
+    .lv-bar{fill:var(--blue)}.lv-bad{fill:var(--danger)}.lv-ok{fill:var(--sky)}
+    .lv-badline{fill:none;stroke:var(--danger);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .lv-okline{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .lv-tick{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .lv-t{font:600 13px 'IBM Plex Mono',monospace;fill:var(--text)}
+    .lv-t--big{font:600 25px 'IBM Plex Mono',monospace;fill:var(--sky)}
+    .lv-t--bad{fill:var(--danger)}.lv-t--ok{fill:var(--sky)}
+    @media (max-width: 860px){.leak-vis{width:112px;height:63px}.leak-item--vis{gap:14px}}
+    /* Slide 3 as an infographic: a pictogram per step (Nikola review, 2026-12-04) */
+    .case-step{grid-template-columns:118px 64px 1fr auto}
+    .case-ico{width:64px;height:64px;display:block;color:var(--step)}
+    .case-ico svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .case-ico .f{fill:currentColor;stroke:none}
+    @media (max-width: 860px){.case-step{grid-template-columns:48px 1fr auto}.case-step__lbl{grid-column:1 / -1}.case-ico{width:44px;height:44px}}
   </style>
 </head>
 <body>
@@ -461,14 +485,14 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t4">THE BLIND SPOT</div><h2 data-i="t5">Your silo keeps a secret from you</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/senssilo/" target="_blank" rel="noopener" title="SensSILO"><img src="ucs-mark-white.png" alt="UCS — SensSILO"></a></div></div>
     <div class="body"><div class="leak-grid">
       <h3 class="leak-head leak-head--bad" data-i="t6">WITHOUT SensSILO</h3>
-      <p class="leak-item leak-item--bad r1"><span class="leak-item__txt" data-i="t7">Material bridging hides tonnes you already paid for</span><span class="leak-item__fig">40 t → 28 t</span></p>
-      <p class="leak-item leak-item--bad r2"><span class="leak-item__txt" data-i="t8">One leg carries more than its share</span><span class="leak-item__fig">34% / 25%</span></p>
-      <p class="leak-item leak-item--bad r3"><span class="leak-item__txt" data-i="t10">Overfill: cleanup and fines</span><span class="leak-item__fig" data-money="62480">€62,480</span></p>
+      <p class="leak-item leak-item--bad r1 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><polygon class="lv-bar" points="53,45 53,38 97,20 97,45 85,61 65,61"/><path class="lv-stroke" d="M52 8h46v38l-13 16h-20l-13-16z"/><path class="lv-stroke" d="M53 46v30M97 46v30"/><path class="lv-dash" d="M52 14h46"/><text class="lv-t lv-t--ok" x="104" y="18">40 t</text><text class="lv-t lv-t--bad" x="104" y="42">28 t</text></svg></span><span class="leak-item__txt" data-i="t7">Material bridging hides tonnes you already paid for</span></p>
+      <p class="leak-item leak-item--bad r2 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><rect class="lv-bar" x="14" y="44" width="22" height="33" rx="2"/><rect class="lv-bar" x="46" y="40" width="22" height="37" rx="2"/><rect class="lv-bad" x="78" y="26" width="22" height="51" rx="2"/><rect class="lv-bar" x="110" y="43" width="22" height="34" rx="2"/><path class="lv-base" d="M0 77h150"/><path class="lv-dash" d="M6 40h138"/><text class="lv-t lv-t--bad" x="89" y="18" text-anchor="middle">34%</text><text class="lv-t lv-t--ok" x="2" y="34">25%</text></svg></span><span class="leak-item__txt" data-i="t8">One leg carries more than its share</span></p>
+      <p class="leak-item leak-item--bad r3 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><polygon class="lv-bar" points="53,9 97,9 97,45 85,61 65,61 53,45"/><path class="lv-bad" d="M46 9Q75 -8 104 9z"/><path class="lv-badline" d="M51 10v16M99 10v20"/><circle class="lv-bad" cx="51" cy="32" r="3"/><circle class="lv-bad" cx="99" cy="36" r="3"/><path class="lv-stroke" d="M52 8h46v38l-13 16h-20l-13-16z"/><path class="lv-stroke" d="M53 46v30M97 46v30"/></svg></span><span class="leak-item__txt" data-i="t10">Overfill: cleanup and fines</span><span class="leak-item__fig" data-money="62480">€62,480</span></p>
       <div class="leak-total"><span class="leak-total__val" data-fit data-i="t12">€257,480</span><span class="leak-total__lbl" data-i="t13">total risk exposure per silo installation</span></div>
       <h3 class="leak-head leak-head--good" data-i="t14">WITH SensSILO</h3>
-      <p class="leak-item leak-item--good r1"><span class="leak-item__txt" data-i="t15">Exact weight on every leg, live</span></p>
-      <p class="leak-item leak-item--good r2"><span class="leak-item__txt" data-i="t16">Alerts before overfill or structural damage</span></p>
-      <p class="leak-item leak-item--good r3"><span class="leak-item__txt" data-i="t17">Reorder on consumption data, not guesswork</span></p>
+      <p class="leak-item leak-item--good r1 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><polygon class="lv-bar" points="53,26 97,26 97,45 85,61 65,61 53,45"/><path class="lv-stroke" d="M52 8h46v38l-13 16h-20l-13-16z"/><path class="lv-stroke" d="M53 46v30M97 46v30"/><rect class="lv-ok" x="46" y="76" width="14" height="6" rx="2"/><rect class="lv-ok" x="90" y="76" width="14" height="6" rx="2"/><path class="lv-okline" d="M112 20a10 10 0 0 1 0 14M118 15a17 17 0 0 1 0 24"/></svg></span><span class="leak-item__txt" data-i="t15">Exact weight on every leg, live</span></p>
+      <p class="leak-item leak-item--good r2 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><rect class="lv-bar" x="14" y="44" width="22" height="33" rx="2"/><rect class="lv-bar" x="46" y="40" width="22" height="37" rx="2"/><rect class="lv-bad" x="78" y="26" width="22" height="51" rx="2"/><rect class="lv-bar" x="110" y="43" width="22" height="34" rx="2"/><path class="lv-base" d="M0 77h150"/><circle class="lv-ok" cx="89" cy="12" r="11"/><text class="lv-t" x="89" y="17" text-anchor="middle" style="fill:var(--navy);font-size:15px">!</text></svg></span><span class="leak-item__txt" data-i="t16">Alerts before overfill or structural damage</span></p>
+      <p class="leak-item leak-item--good r3 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><path class="lv-base" d="M4 77h142"/><path class="lv-dash" d="M4 58h142"/><path class="lv-okline" d="M6 16L36 28L66 40L96 58L106 14L144 30"/><circle class="lv-ok" cx="96" cy="58" r="6"/></svg></span><span class="leak-item__txt" data-i="t17">Reorder on consumption data, not guesswork</span></p>
     </div></div>
   <div class="slide-foot">SensSILO</div>
 </section>
@@ -477,10 +501,10 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t19">FIELD EVIDENCE</div><h2 data-i="t20">A site caught a problem nobody saw</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/senssilo/" target="_blank" rel="noopener" title="SensSILO"><img src="ucs-mark-white.png" alt="UCS — SensSILO"></a></div></div>
     <div class="body"><div class="case-grid">
       <div class="case-steps">
-        <div class="case-step"><span class="case-step__lbl" data-i="t82">SITE</span><p data-i="t86">Bulk storage site, 4 silos. Manual checks and an old level indicator.</p><span class="case-step__fig">4 × silo</span></div>
-        <div class="case-step case-step--bad"><span class="case-step__lbl" data-i="t83">FAILURE</span><p data-i="t87">LC3 carried 27.61%, LC1 only 22.05% — a skew growing silently for months.</p><span class="case-step__fig case-step__fig--bad">5.56%</span></div>
-        <div class="case-step case-step--bad"><span class="case-step__lbl" data-i="t84">IMPACT</span><p data-i="t88">Asymmetric loading heading for structural fatigue cracks within 18 months.</p><span class="case-step__fig case-step__fig--bad"><span data-money="195000">€195,000</span>+</span></div>
-        <div class="case-step case-step--ok"><span class="case-step__lbl" data-i="t85">FIX</span><p data-i="t89">Fill pipe repositioned, foundation anchors rebalanced.</p><span class="case-step__fig case-step__fig--ok"><span data-money="2400">€2,400</span></span></div>
+        <div class="case-step"><span class="case-step__lbl" data-i="t82">SITE</span><span class="case-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 14h10v20l-3 5H9l-3-5zM19 14h10v20l-3 5h-4l-3-5zM32 14h10v20l-3 5h-4l-3-5z"/><path d="M4 44h40"/></svg></span><p data-i="t86">Bulk storage site, 4 silos. Manual checks and an old level indicator.</p><span class="case-step__fig">4 × silo</span></div>
+        <div class="case-step case-step--bad"><span class="case-step__lbl" data-i="t83">FAILURE</span><span class="case-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="f" x="6" y="26" width="7" height="16" rx="1"/><rect class="f" x="16" y="24" width="7" height="18" rx="1" opacity=".55"/><rect class="f" x="26" y="12" width="7" height="30" rx="1"/><rect class="f" x="36" y="25" width="7" height="17" rx="1" opacity=".55"/><path d="M3 24h42" stroke-dasharray="3 3"/></svg></span><p data-i="t87">LC3 carried 27.61%, LC1 only 22.05% — a skew growing silently for months.</p><span class="case-step__fig case-step__fig--bad">5.56%</span></div>
+        <div class="case-step case-step--bad"><span class="case-step__lbl" data-i="t84">IMPACT</span><span class="case-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 6h28v36H10z"/><path d="M24 6l-4 9 7 6-6 8 5 7-3 6"/></svg></span><p data-i="t88">Asymmetric loading heading for structural fatigue cracks within 18 months.</p><span class="case-step__fig case-step__fig--bad"><span data-money="195000">€195,000</span>+</span></div>
+        <div class="case-step case-step--ok"><span class="case-step__lbl" data-i="t85">FIX</span><span class="case-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M29 8a9 9 0 0 0-8 12L8 33a4 4 0 1 0 6 6l13-13a9 9 0 0 0 12-8l-6 3-5-2-2-5z"/></svg></span><p data-i="t89">Fill pipe repositioned, foundation anchors rebalanced.</p><span class="case-step__fig case-step__fig--ok"><span data-money="2400">€2,400</span></span></div>
       </div>
       <div class="case-media">
         <figure class="case-fig">
@@ -502,7 +526,7 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t32">INSTALLATION</div><h2 data-i="t33">Fits your existing silo. No civil works.</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/senssilo/" target="_blank" rel="noopener" title="SensSILO"><img src="ucs-mark-white.png" alt="UCS — SensSILO"></a></div></div>
     <div class="body"><div class="inst-grid">
       <figure class="inst-fig">
-        <div class="fig-plot"><svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Silo cross-section: material bridged to one side, a weighing module under each leg"><path d="M158 196 L158 158 Q204 138 256 116 Q308 94 362 74 L362 196 Z" fill="#2f4d89" opacity=".9"/><path d="M158 196 L362 196 L300 250 L220 250 Z" fill="#2f4d89" opacity=".9"/><path d="M158 30 L158 196 L220 252 L300 252 L362 196 L362 30 Z" fill="none" stroke="#dce5f4" stroke-width="2.5" stroke-linejoin="round"/><line x1="158" y1="66" x2="362" y2="66" stroke="#7ed3f0" stroke-width="2" stroke-dasharray="5 6"/><text x="372" y="71" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#7ed3f0">40 t</text><text x="372" y="176" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#dce5f4">28 t</text><line x1="168" y1="196" x2="168" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="151" y="262" width="34" height="15" rx="3" fill="#476db8"/><text x="168" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#dce5f4">LC1</text><line x1="214" y1="196" x2="214" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="197" y="262" width="34" height="15" rx="3" fill="#476db8"/><text x="214" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#dce5f4">LC2</text><line x1="306" y1="196" x2="306" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="289" y="262" width="34" height="15" rx="3" fill="#bf4b41"/><text x="306" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#bf4b41">LC3</text><line x1="352" y1="196" x2="352" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="335" y="262" width="34" height="15" rx="3" fill="#476db8"/><text x="352" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#dce5f4">LC4</text><path d="M282 266 A 24 24 0 0 1 330 266" fill="none" stroke="#7ed3f0" stroke-width="2.5" stroke-linecap="round" opacity="0.95"/><path d="M270 266 A 36 36 0 0 1 342 266" fill="none" stroke="#7ed3f0" stroke-width="2.5" stroke-linecap="round" opacity="0.67"/><path d="M258 266 A 48 48 0 0 1 354 266" fill="none" stroke="#7ed3f0" stroke-width="2.5" stroke-linecap="round" opacity="0.39"/></svg></div>
+        <div class="fig-plot"><svg viewBox="132 14 296 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Silo cross-section: material bridged to one side, a weighing module under each leg"><path d="M158 196 L158 158 Q204 138 256 116 Q308 94 362 74 L362 196 Z" fill="#2f4d89" opacity=".9"/><path d="M158 196 L362 196 L300 250 L220 250 Z" fill="#2f4d89" opacity=".9"/><path d="M158 30 L158 196 L220 252 L300 252 L362 196 L362 30 Z" fill="none" stroke="#dce5f4" stroke-width="2.5" stroke-linejoin="round"/><line x1="158" y1="66" x2="362" y2="66" stroke="#7ed3f0" stroke-width="2" stroke-dasharray="5 6"/><text x="372" y="71" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#7ed3f0">40 t</text><text x="372" y="176" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#dce5f4">28 t</text><line x1="168" y1="196" x2="168" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="151" y="262" width="34" height="15" rx="3" fill="#476db8"/><text x="168" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#dce5f4">LC1</text><line x1="214" y1="196" x2="214" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="197" y="262" width="34" height="15" rx="3" fill="#476db8"/><text x="214" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#dce5f4">LC2</text><line x1="306" y1="196" x2="306" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="289" y="262" width="34" height="15" rx="3" fill="#bf4b41"/><text x="306" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#bf4b41">LC3</text><line x1="352" y1="196" x2="352" y2="262" stroke="#dce5f4" stroke-width="2.5"/><rect x="335" y="262" width="34" height="15" rx="3" fill="#476db8"/><text x="352" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#dce5f4">LC4</text><path d="M282 266 A 24 24 0 0 1 330 266" fill="none" stroke="#7ed3f0" stroke-width="2.5" stroke-linecap="round" opacity="0.95"/><path d="M270 266 A 36 36 0 0 1 342 266" fill="none" stroke="#7ed3f0" stroke-width="2.5" stroke-linecap="round" opacity="0.67"/><path d="M258 266 A 48 48 0 0 1 354 266" fill="none" stroke="#7ed3f0" stroke-width="2.5" stroke-linecap="round" opacity="0.39"/></svg></div>
         <div class="fig-notes">
           <span class="fig-note"><span class="fig-note__key fig-note__key--mat"></span><span data-i="t93">Bridged material</span></span>
           <span class="fig-note"><span class="fig-note__key"></span><span data-i="t94">Weighing module under each leg</span></span>
@@ -521,7 +545,7 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t37">HOW IT WORKS</div><h2 data-i="t38">From sensor to your phone — in seconds</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/senssilo/" target="_blank" rel="noopener" title="SensSILO"><img src="ucs-mark-white.png" alt="UCS — SensSILO"></a></div></div>
     <div class="body paths">
       <div class="flow">
-        <div class="flow-node"><span class="flow-num">01</span><div class="flow-card flow-card--cells" style="grid-template-columns:repeat(2,1fr)"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"></div><span class="flow-lbl" data-i="t96">Weighing modules</span><span class="flow-model">4× M740</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">02</span><div class="flow-card"><img src="diagram-uwt6008.jpg" alt="UWT6008 digitalizer"></div><span class="flow-lbl" data-i="t97">Digitalizer</span><span class="flow-model">UWT6008</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">03</span><div class="flow-card"><img src="diagram-x2.jpg" alt="UCS-X2 gateway"></div><span class="flow-lbl" data-i="t98">Gateway</span><span class="flow-model">UCS-X2</span></div> <span class="flow-arrow flow-arrow--dashed"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">04</span><div class="flow-card"><img src="diagram-pc.jpg" alt="Dashboard on phone, tablet or PC"></div><span class="flow-lbl" data-i="t99">Your dashboard</span><span class="flow-model">UCS Cloud</span></div>
+        <div class="flow-node"><span class="flow-num">01</span><div class="flow-card flow-card--cells" style="grid-template-columns:repeat(2,1fr)"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"></div><span class="flow-lbl" data-i="t96">Weighing modules</span><span class="flow-model">4× M740</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">02</span><div class="flow-card"><img src="diagram-uwt6008.jpg" alt="UWT6008 digitalizer"></div><span class="flow-lbl" data-i="t97">Digitalizer</span><span class="flow-model">UWT6008</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">03</span><div class="flow-card"><img src="diagram-x2.jpg" alt="UCS-X2 gateway"></div><span class="flow-lbl" data-i="t98">Gateway</span><span class="flow-model">UCS-X2</span></div> <span class="flow-arrow flow-arrow--dashed"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">04</span><div class="flow-card"><img src="report-mixin.jpg" alt="Monthly SensSILO material-movement report, customer details blurred"></div><span class="flow-lbl" data-i="t99">Mobile / PC</span><span class="flow-model" data-i="t115">UCS Cloud · monthly report</span></div>
       </div>
       <p class="slide-summary" data-i="t47">The entire system costs less than one emergency technician visit. And it never sleeps.</p>
     </div>
@@ -562,13 +586,13 @@
         <dl class="roi-assume__list">
           <div><dt data-i="t109">Installation</dt><dd data-i="t110">4 silos · 4 load cells each</dd></div>
           <div><dt data-i="t111">Monitored load</dt><dd data-i="t112">42,410 kg</dd></div>
-          <div><dt data-i="t113">Risk basis</dt><dd class="roi-assume__wide" data-i="t114">Overfill cleanup and fines + structural failure</dd></div>
+          <div><dt data-i="t113">Risk basis</dt><dd class="roi-assume__wide" data-i="t114">Technical losses (structural) + non-technical losses (overfill, fines)</dd></div>
         </dl>
       </div>
       <div class="roi-table">
         <div class="roi-row"><span class="label" data-i="t57">Risk without SensSILO</span><span class="value" data-money="257480">€257,480</span></div>
-        <div class="roi-row"><span class="label" data-i="t58">Minor events (overfill, cleanup)</span><span class="value" data-money="62480">€62,480</span></div>
-        <div class="roi-row"><span class="label" data-i="t59">Major structural failure</span><span class="value" data-money="195000">€195,000</span></div>
+        <div class="roi-row"><span class="label" data-i="t58">Non-technical losses (overfill, cleanup, fines)</span><span class="value" data-money="62480">€62,480</span></div>
+        <div class="roi-row"><span class="label" data-i="t59">Technical losses (structural failure)</span><span class="value" data-money="195000">€195,000</span></div>
         <div class="roi-row"><span class="label" data-i="t60">UCS investment (one-time)</span><span class="value" data-money="11528">€11,528</span></div>
         <div class="roi-row"><span class="label" data-i="t61">Verified annual savings</span><span class="value" data-money="225484">€225,484</span></div>
         <div class="roi-row highlight highlight--first"><span class="label" data-i="t62">Payback period</span><span class="value" data-i="t63">66 days</span></div>
@@ -719,8 +743,8 @@
     "t55": "66 days to full payback",
     "t56": "Structural failure or overfilling doesn\u2019t just cost money \u2014 it threatens lives. This is not a theoretical risk.",
     "t57": "Risk without SensSILO",
-    "t58": "Minor events (overfill, cleanup)",
-    "t59": "Major structural failure",
+    "t58": "Non-technical losses (overfill, cleanup, fines)",
+    "t59": "Technical losses (structural failure)",
     "t60": "UCS investment (one-time)",
     "t61": "Verified annual savings",
     "t62": "Payback period",
@@ -756,7 +780,7 @@
     "t96": "Weighing modules",
     "t97": "Digitalizer",
     "t98": "Gateway",
-    "t99": "Your dashboard",
+    "t99": "Mobile / PC",
     "t100": "NORMALIZED ACTIVITY INDEX",
     "t101": "Cycles per month",
     "t102": "Period",
@@ -770,7 +794,8 @@
     "t111": "Monitored load",
     "t112": "42,410 kg",
     "t113": "Risk basis",
-    "t114": "Overfill cleanup and fines + structural failure"
+    "t114": "Technical losses (structural) + non-technical losses (overfill, fines)",
+    "t115": "UCS Cloud \u00b7 monthly report"
   },
   "es": {
     "t1": "Su Billetera Digital para Material Almacenado",
@@ -830,8 +855,8 @@
     "t55": "66 d\u00edas para la amortizaci\u00f3n completa",
     "t56": "El fallo estructural o el sobrellenado no solo cuesta dinero: amenaza vidas.",
     "t57": "Riesgo sin SensSILO",
-    "t58": "Eventos menores (sobrellenado, limpieza)",
-    "t59": "Fallo estructural mayor",
+    "t58": "P\u00e9rdidas no t\u00e9cnicas (sobrellenado, limpieza, multas)",
+    "t59": "P\u00e9rdidas t\u00e9cnicas (fallo estructural)",
     "t60": "Inversi\u00f3n UCS (\u00fanica vez)",
     "t61": "Ahorro anual verificado",
     "t62": "Per\u00edodo de amortizaci\u00f3n",
@@ -867,7 +892,7 @@
     "t96": "M\u00f3dulos de pesaje",
     "t97": "Digitalizador",
     "t98": "Pasarela",
-    "t99": "Su panel",
+    "t99": "M\u00f3vil / PC",
     "t100": "\u00cdNDICE NORMALIZADO DE ACTIVIDAD",
     "t101": "Ciclos por mes",
     "t102": "Periodo",
@@ -881,7 +906,8 @@
     "t111": "Carga monitorizada",
     "t112": "42.410 kg",
     "t113": "Base del riesgo",
-    "t114": "Limpieza y multas por sobrellenado + fallo estructural"
+    "t114": "P\u00e9rdidas t\u00e9cnicas (estructurales) + no t\u00e9cnicas (sobrellenado, multas)",
+    "t115": "UCS Cloud \u00b7 informe mensual"
   },
   "cs": {
     "t1": "Va\u0161e digit\u00e1ln\u00ed pen\u011b\u017eenka pro skladovan\u00fd materi\u00e1l",
@@ -941,8 +967,8 @@
     "t55": "66 dn\u00ed do pln\u00e9 n\u00e1vratnosti",
     "t56": "Statick\u00e9 selh\u00e1n\u00ed nebo p\u0159epln\u011bn\u00ed nestoj\u00ed jen pen\u00edze \u2014 ohro\u017euje \u017eivoty.",
     "t57": "Riziko bez SensSILO",
-    "t58": "Men\u0161\u00ed ud\u00e1losti (p\u0159epln\u011bn\u00ed, \u00faklid)",
-    "t59": "V\u011bt\u0161\u00ed statick\u00e9 selh\u00e1n\u00ed",
+    "t58": "Netechnick\u00e9 ztr\u00e1ty (p\u0159epln\u011bn\u00ed, \u00faklid, pokuty)",
+    "t59": "Technick\u00e9 ztr\u00e1ty (statick\u00e9 selh\u00e1n\u00ed)",
     "t60": "Investice UCS (jednor\u00e1zov\u00e1)",
     "t61": "Ov\u011b\u0159en\u00e1 ro\u010dn\u00ed \u00faspora",
     "t62": "Doba n\u00e1vratnosti",
@@ -978,7 +1004,7 @@
     "t96": "V\u00e1\u017eic\u00ed moduly",
     "t97": "Digitaliz\u00e1tor",
     "t98": "Br\u00e1na",
-    "t99": "V\u00e1\u0161 dashboard",
+    "t99": "Mobil / PC",
     "t100": "NORMALIZOVAN\u00dd INDEX AKTIVITY",
     "t101": "Cykl\u016f za m\u011bs\u00edc",
     "t102": "Obdob\u00ed",
@@ -992,7 +1018,8 @@
     "t111": "Sledovan\u00e1 z\u00e1t\u011b\u017e",
     "t112": "42 410 kg",
     "t113": "Z\u00e1klad rizika",
-    "t114": "\u00daklid a pokuty za p\u0159epln\u011bn\u00ed + statick\u00e1 porucha"
+    "t114": "Technick\u00e9 ztr\u00e1ty (statika) + netechnick\u00e9 ztr\u00e1ty (p\u0159epln\u011bn\u00ed, pokuty)",
+    "t115": "UCS Cloud \u00b7 m\u011bs\u00ed\u010dn\u00ed report"
   },
   "sk": {
     "t1": "Va\u0161a digit\u00e1lna pe\u0148a\u017eenka pre skladovan\u00fd materi\u00e1l",
@@ -1052,8 +1079,8 @@
     "t55": "66 dn\u00ed do plnej n\u00e1vratnosti",
     "t56": "\u0160tatick\u00e9 zlyhanie alebo preplenenie nestoj\u00ed len peniaze \u2014 ohrozuje \u017eivoty.",
     "t57": "Riziko bez SensSILO",
-    "t58": "Men\u0161ie udalosti",
-    "t59": "V\u00e4\u010d\u0161ie \u0161tatick\u00e9 zlyhanie",
+    "t58": "Netechnick\u00e9 straty (preplnenie, \u010distenie, pokuty)",
+    "t59": "Technick\u00e9 straty (\u0161tatick\u00e9 zlyhanie)",
     "t60": "Invest\u00edcia UCS (jednorazov\u00e1)",
     "t61": "Overen\u00e1 ro\u010dn\u00e1 \u00faspora",
     "t62": "Doba n\u00e1vratnosti",
@@ -1089,7 +1116,7 @@
     "t96": "V\u00e1\u017eiace moduly",
     "t97": "Digitaliz\u00e1tor",
     "t98": "Br\u00e1na",
-    "t99": "V\u00e1\u0161 dashboard",
+    "t99": "Mobil / PC",
     "t100": "NORMALIZOVAN\u00dd INDEX AKTIVITY",
     "t101": "Cyklov za mesiac",
     "t102": "Obdobie",
@@ -1103,7 +1130,8 @@
     "t111": "Sledovan\u00e1 z\u00e1\u0165a\u017e",
     "t112": "42 410 kg",
     "t113": "Z\u00e1klad rizika",
-    "t114": "\u010cistenie a pokuty za preplnenie + statick\u00e1 porucha"
+    "t114": "Technick\u00e9 straty (statika) + netechnick\u00e9 straty (preplnenie, pokuty)",
+    "t115": "UCS Cloud \u00b7 mesa\u010dn\u00fd report"
   },
   "pl": {
     "t1": "Tw\u00f3j cyfrowy portfel na sk\u0142adowany materia\u0142",
@@ -1163,8 +1191,8 @@
     "t55": "66 dni do pe\u0142nego zwrotu",
     "t56": "Awaria strukturalna lub przelanie to nie tylko koszty \u2014 to zagro\u017cenie \u017cycia.",
     "t57": "Ryzyko bez SensSILO",
-    "t58": "Mniejsze zdarzenia",
-    "t59": "Powa\u017cna awaria strukturalna",
+    "t58": "Straty nietechniczne (przelanie, sprz\u0105tanie, kary)",
+    "t59": "Straty techniczne (awaria konstrukcji)",
     "t60": "Inwestycja UCS (jednorazowa)",
     "t61": "Zweryfikowane oszcz\u0119dno\u015bci roczne",
     "t62": "Okres zwrotu",
@@ -1200,7 +1228,7 @@
     "t96": "Modu\u0142y wa\u017c\u0105ce",
     "t97": "Digitalizator",
     "t98": "Brama",
-    "t99": "Tw\u00f3j pulpit",
+    "t99": "Telefon / PC",
     "t100": "ZNORMALIZOWANY INDEKS AKTYWNO\u015aCI",
     "t101": "Cykli na miesi\u0105c",
     "t102": "Okres",
@@ -1214,7 +1242,8 @@
     "t111": "Monitorowane obci\u0105\u017cenie",
     "t112": "42 410 kg",
     "t113": "Podstawa ryzyka",
-    "t114": "Sprz\u0105tanie i kary za przelanie + awaria konstrukcji"
+    "t114": "Straty techniczne (konstrukcja) + nietechniczne (przelanie, kary)",
+    "t115": "UCS Cloud \u00b7 raport miesi\u0119czny"
   },
   "sr": {
     "t1": "Va\u0161 digitalni nov\u010danik za skladi\u0161teni materijal",
@@ -1274,8 +1303,8 @@
     "t55": "66 dana do pune isplativosti",
     "t56": "Strukturni kvar ili prepunjenje ne ko\u0161ta samo novac \u2014 ugro\u017eava \u017eivote.",
     "t57": "Rizik bez SensSILO",
-    "t58": "Manji doga\u0111aji",
-    "t59": "Ve\u0107i strukturni kvar",
+    "t58": "Netehni\u010dki gubici (prepunjenje, \u010di\u0161\u0107enje, kazne)",
+    "t59": "Tehni\u010dki gubici (strukturni kvar)",
     "t60": "UCS investicija (jednokratna)",
     "t61": "Proverena godi\u0161nja u\u0161teda",
     "t62": "Period isplativosti",
@@ -1311,7 +1340,7 @@
     "t96": "Merni moduli",
     "t97": "Digitalizator",
     "t98": "Gateway",
-    "t99": "Va\u0161 dashboard",
+    "t99": "Mobilni / PC",
     "t100": "NORMALIZOVANI INDEKS AKTIVNOSTI",
     "t101": "Ciklusa me\u0161e\u010dno",
     "t102": "Period",
@@ -1325,7 +1354,8 @@
     "t111": "Pra\u0107eno optere\u0107enje",
     "t112": "42.410 kg",
     "t113": "Osnova rizika",
-    "t114": "\u010ci\u0161\u0107enje i kazne za prepunjenje + strukturni kvar"
+    "t114": "Tehni\u010dki gubici (konstrukcija) + netehni\u010dki (prepunjenje, kazne)",
+    "t115": "UCS Cloud \u00b7 mese\u010dni izve\u0161taj"
   },
   "ro": {
     "t1": "Portofelul digital pentru materialul depozitat",
@@ -1385,8 +1415,8 @@
     "t55": "66 zile p\u00e2n\u0103 la recuperarea complet\u0103",
     "t56": "Defectul structural sau supra-umplerea nu cost\u0103 doar bani \u2014 amenin\u021b\u0103 vie\u021bi.",
     "t57": "Risc f\u0103r\u0103 SensSILO",
-    "t58": "Evenimente minore",
-    "t59": "Defect structural major",
+    "t58": "Pierderi netehnice (supra-umplere, cur\u0103\u021bare, amenzi)",
+    "t59": "Pierderi tehnice (avarie structural\u0103)",
     "t60": "Investi\u021bie UCS (unic\u0103)",
     "t61": "Economii anuale verificate",
     "t62": "Perioad\u0103 de recuperare",
@@ -1422,7 +1452,7 @@
     "t96": "Module de c\u00e2nt\u0103rire",
     "t97": "Digitalizor",
     "t98": "Gateway",
-    "t99": "Panoul dvs.",
+    "t99": "Mobil / PC",
     "t100": "INDICE NORMALIZAT DE ACTIVITATE",
     "t101": "Cicluri pe lun\u0103",
     "t102": "Perioad\u0103",
@@ -1436,7 +1466,8 @@
     "t111": "Sarcin\u0103 monitorizat\u0103",
     "t112": "42.410 kg",
     "t113": "Baza riscului",
-    "t114": "Cur\u0103\u021bare \u0219i amenzi la supra-umplere + avarie structural\u0103"
+    "t114": "Pierderi tehnice (structurale) + netehnice (supra-umplere, amenzi)",
+    "t115": "UCS Cloud \u00b7 raport lunar"
   },
   "bg": {
     "t1": "\u0412\u0430\u0448\u0438\u044f\u0442 \u0446\u0438\u0444\u0440\u043e\u0432 \u043f\u043e\u0440\u0442\u0444\u0435\u0439\u043b \u0437\u0430 \u0441\u044a\u0445\u0440\u0430\u043d\u044f\u0432\u0430\u043d \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b",
@@ -1496,8 +1527,8 @@
     "t55": "66 \u0434\u043d\u0438 \u0434\u043e \u043f\u044a\u043b\u043d\u0430 \u0432\u044a\u0437\u0432\u0440\u044a\u0449\u0430\u0435\u043c\u043e\u0441\u0442",
     "t56": "\u0421\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u043d\u0430\u0442\u0430 \u0430\u0432\u0430\u0440\u0438\u044f \u043d\u0435 \u0441\u0442\u0440\u0443\u0432\u0430 \u0441\u0430\u043c\u043e \u043f\u0430\u0440\u0438 \u2014 \u0437\u0430\u0441\u0442\u0440\u0430\u0448\u0430\u0432\u0430 \u0436\u0438\u0432\u043e\u0442\u0438.",
     "t57": "\u0420\u0438\u0441\u043a \u0431\u0435\u0437 SensSILO",
-    "t58": "\u041c\u0430\u043b\u043a\u0438 \u0441\u044a\u0431\u0438\u0442\u0438\u044f",
-    "t59": "\u0413\u043e\u043b\u044f\u043c\u0430 \u0441\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u043d\u0430 \u0430\u0432\u0430\u0440\u0438\u044f",
+    "t58": "\u041d\u0435\u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438 \u0437\u0430\u0433\u0443\u0431\u0438 (\u043f\u0440\u0435\u043f\u044a\u043b\u0432\u0430\u043d\u0435, \u043f\u043e\u0447\u0438\u0441\u0442\u0432\u0430\u043d\u0435, \u0433\u043b\u043e\u0431\u0438)",
+    "t59": "\u0422\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438 \u0437\u0430\u0433\u0443\u0431\u0438 (\u0441\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u043d\u0430 \u0430\u0432\u0430\u0440\u0438\u044f)",
     "t60": "\u0418\u043d\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u044f UCS (\u0435\u0434\u043d\u043e\u043a\u0440\u0430\u0442\u043d\u0430)",
     "t61": "\u041f\u043e\u0442\u0432\u044a\u0440\u0434\u0435\u043d\u0438 \u0433\u043e\u0434\u0438\u0448\u043d\u0438 \u0441\u043f\u0435\u0441\u0442\u044f\u0432\u0430\u043d\u0438\u044f",
     "t62": "\u041f\u0435\u0440\u0438\u043e\u0434 \u043d\u0430 \u0432\u044a\u0437\u0432\u0440\u044a\u0449\u0430\u0435\u043c\u043e\u0441\u0442",
@@ -1533,7 +1564,7 @@
     "t96": "\u0422\u0435\u0433\u043b\u043e\u0432\u043d\u0438 \u043c\u043e\u0434\u0443\u043b\u0438",
     "t97": "\u0414\u0438\u0433\u0438\u0442\u0430\u043b\u0438\u0437\u0430\u0442\u043e\u0440",
     "t98": "\u0428\u043b\u044e\u0437",
-    "t99": "\u0412\u0430\u0448\u0438\u044f\u0442 \u043f\u0430\u043d\u0435\u043b",
+    "t99": "\u041c\u043e\u0431\u0438\u043b\u0435\u043d / PC",
     "t100": "\u041d\u041e\u0420\u041c\u0410\u041b\u0418\u0417\u0418\u0420\u0410\u041d \u0418\u041d\u0414\u0415\u041a\u0421 \u041d\u0410 \u0410\u041a\u0422\u0418\u0412\u041d\u041e\u0421\u0422",
     "t101": "\u0426\u0438\u043a\u044a\u043b\u0430 \u043d\u0430 \u043c\u0435\u0441\u0435\u0446",
     "t102": "\u041f\u0435\u0440\u0438\u043e\u0434",
@@ -1547,7 +1578,8 @@
     "t111": "\u041d\u0430\u0431\u043b\u044e\u0434\u0430\u0432\u0430\u043d \u0442\u043e\u0432\u0430\u0440",
     "t112": "42 410 kg",
     "t113": "\u0411\u0430\u0437\u0430 \u043d\u0430 \u0440\u0438\u0441\u043a\u0430",
-    "t114": "\u041f\u043e\u0447\u0438\u0441\u0442\u0432\u0430\u043d\u0435 \u0438 \u0433\u043b\u043e\u0431\u0438 \u043f\u0440\u0438 \u043f\u0440\u0435\u043f\u044a\u043b\u0432\u0430\u043d\u0435 + \u0441\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u043d\u0430 \u0430\u0432\u0430\u0440\u0438\u044f"
+    "t114": "\u0422\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438 \u0437\u0430\u0433\u0443\u0431\u0438 (\u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0446\u0438\u044f) + \u043d\u0435\u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438 (\u043f\u0440\u0435\u043f\u044a\u043b\u0432\u0430\u043d\u0435, \u0433\u043b\u043e\u0431\u0438)",
+    "t115": "UCS Cloud \u00b7 \u043c\u0435\u0441\u0435\u0447\u0435\u043d \u043e\u0442\u0447\u0435\u0442"
   }
 };
 
