@@ -72,6 +72,21 @@
     .leak-item--bad{grid-column:1}
     .leak-item--good{grid-column:3}
     .leak-item.r1{grid-row:2}.leak-item.r2{grid-row:3}.leak-item.r3{grid-row:4}
+    /* pictogram per row — same style as the SensSILO and Bridge decks (Nikola's review 2026-12) */
+    .leak-item--vis{padding-left:0;gap:24px;justify-content:flex-start}
+    .leak-item--vis::before{display:none}
+    .leak-vis{flex:none;width:190px;height:106px;display:block}
+    .leak-vis svg{width:100%;height:100%;display:block;overflow:visible}
+    .leak-item--vis .leak-item__txt{flex:1 1 auto;min-width:0}
+    .lv-frame{fill:rgba(0,0,0,.28);stroke:rgba(220,229,244,.22);stroke-width:1.5}
+    .lv-stroke{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .lv-dash{fill:none;stroke:var(--sky);stroke-width:1.5;stroke-dasharray:4 4}
+    .lv-bad{fill:var(--danger)}
+    .lv-badline{fill:none;stroke:var(--danger);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .lv-okline{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .lv-t{font:600 13px 'IBM Plex Mono',monospace;fill:var(--text)}
+    .lv-t--big{font:600 25px 'IBM Plex Mono',monospace}
+    .lv-t--bad{fill:var(--danger)}.lv-t--ok{fill:var(--sky)}
     .leak-total{grid-column:2;grid-row:1 / -1;background:var(--danger);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 20px;gap:12px}
     .leak-total__val{font:700 64px/1 'Chakra Petch',sans-serif;color:#fff;letter-spacing:-.01em;white-space:nowrap}
     [data-fit]{white-space:nowrap}
@@ -117,8 +132,11 @@
     .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .step{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline}
     .step__num{font:600 22px/1 'IBM Plex Mono',monospace;color:var(--sky)}
-    .step__t{font:700 19px/1.15 'Chakra Petch',sans-serif;color:#fff}
-    .step__d{grid-column:2;font-size:15px;line-height:1.4;color:var(--text);margin-top:6px}
+    .step__t{font:700 24px/1.15 'Chakra Petch',sans-serif;color:#fff}
+    .step__d{grid-column:2;font-size:19px;line-height:1.4;color:var(--text);margin-top:6px}
+    .flow-node--app{max-width:300px;flex-grow:1.4}
+    .flow-card--app{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .flow-card--app img{width:100%;height:100%;min-height:0}
     /* ---- Slides 5 + 6: icon / name / caption tiles instead of bullet lists ---- */
     .metrics{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:18px;align-content:center;height:100%}
     .metric{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
@@ -126,8 +144,8 @@
     .metric__head{display:flex;align-items:baseline;gap:10px}
     .metric__name{font:700 20px/1.15 'Chakra Petch',sans-serif;color:#fff}
     .metric__unit{font:600 13px/1 'IBM Plex Mono',monospace;color:var(--sky);letter-spacing:.08em}
-    .metric__txt{font-size:15px;line-height:1.4;color:var(--text)}
-    .tracks{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+    .metric__txt{font-size:17px;line-height:1.4;color:var(--text)}
+    .tracks{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;flex:1;min-height:0}
     .track{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-content:center;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:var(--r);padding:14px 20px}
     .track__name{font:700 18px/1.2 'Chakra Petch',sans-serif;color:#fff}
     .track__txt{grid-column:2;font-size:15px;line-height:1.4;color:var(--text);margin-top:4px}
@@ -138,60 +156,74 @@
     .alert-panel__screen{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
     .alert-panel__txt{font:700 19px/1.3 'Chakra Petch',sans-serif;color:var(--sky);display:block}
     .alert-panel__cd{font:500 26px/1.2 'IBM Plex Mono',monospace;color:#fff;display:block;margin-top:8px}
-    .alert-panel__cap{display:block;font:500 13px/1.4 'IBM Plex Mono',monospace;color:var(--text);margin-top:12px}
+    .alert-panel__cap{display:block;font:500 16px/1.4 'IBM Plex Mono',monospace;color:var(--text);margin-top:12px}
     .quote{font-size:18px;line-height:1.5;color:#fff;font-weight:600;font-style:italic}
-    .quote-sub{font-size:14px;color:var(--text);margin-top:8px}
+    .quote-sub{font-size:16px;color:var(--text);margin-top:8px}
     .pred{background:rgba(126,211,240,.08);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:var(--r);padding:14px 18px;font:600 15px/1.45 'IBM Plex Sans',sans-serif;color:#fff}
     .drift-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;justify-content:center;height:100%;min-height:0}
     .drift{width:100%;flex:1;min-height:0}
-    .drift-card .cap{font:500 14px/1.4 'IBM Plex Sans',sans-serif;color:var(--text);margin-top:10px;text-align:center}
+    .drift-card .cap{font:500 15px/1.4 'IBM Plex Sans',sans-serif;color:var(--text);margin-top:10px;text-align:center}
+    .drift-card h3{font-size:19px;color:var(--sky);margin-bottom:8px}
+    .calib-grid{display:grid;grid-template-columns:38fr 36fr 26fr;gap:24px;flex:1;min-height:0}
+    .calib-left{display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:0}
+    .phone{align-self:center;justify-self:center;width:100%;max-width:300px;height:100%;max-height:600px;background:#0c0d10;border:2px solid rgba(220,229,244,.28);border-radius:34px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex}
+    .phone__screen{flex:1;background:var(--canvas);border-radius:22px;padding:22px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+    .phone__app{display:flex;align-items:center;gap:8px;font:700 15px/1.2 'Chakra Petch',sans-serif;color:#fff;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    .phone__app::before{content:"AI";font:700 11px/1 'IBM Plex Mono',monospace;color:var(--navy);background:var(--sky);padding:5px 6px;border-radius:5px}
+    .phone__q{align-self:flex-end;max-width:86%;background:var(--blue);color:#fff;font:500 15px/1.4 'IBM Plex Sans',sans-serif;padding:10px 12px;border-radius:14px 14px 4px 14px}
+    .phone__a{align-self:flex-start;max-width:94%;background:rgba(126,211,240,.1);border:1px solid rgba(126,211,240,.35);color:#fff;font:500 16px/1.45 'IBM Plex Sans',sans-serif;padding:12px 14px;border-radius:14px 14px 14px 4px}
     /* ---- Shared bottom summary (Bridge slides 5/6) ---- */
     .slide-summary{text-align:center;font:600 20px/1.45 'IBM Plex Sans',sans-serif;color:#fff;background:rgba(126,211,240,.08);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:var(--r);padding:16px 28px;max-width:1040px;width:100%;margin:0 auto}
     /* ---- Slide 7: assumptions + table, same shape as the other two decks ---- */
     .roi-grid{display:grid;grid-template-columns:42fr 58fr;gap:20px;flex:1;min-height:0;align-items:stretch}
     .roi-assume{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
     .roi-assume__tag{align-self:flex-start;font:700 12px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--navy);background:var(--sky);padding:6px 10px;border-radius:var(--r)}
-    .roi-assume__lead{font-size:17px;line-height:1.45;color:#fff}
+    .roi-assume__lead{font-size:19px;line-height:1.45;color:#fff}
     .roi-assume h3{font-size:19px;color:var(--sky);margin-top:6px}
     .roi-assume__list{margin:0;display:flex;flex-direction:column}
     .roi-assume__list > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-    .roi-assume__list dt{font-size:16px;color:var(--text)}
-    .roi-assume__list dd{margin:0;font:700 17px/1.3 'IBM Plex Mono',monospace;color:#fff;text-align:right}
+    .roi-assume__list dt{font-size:18px;color:var(--text)}
+    .roi-assume__list dd{margin:0;font:700 19px/1.3 'IBM Plex Mono',monospace;color:#fff;text-align:right}
     .roi-table{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden}
-    .roi-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+    .roi-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:19px}
     .roi-row:last-child{border:0}
     .roi-row .label{color:var(--text)}
-    .roi-row .value{font:700 20px/1 'IBM Plex Mono',monospace;color:#fff;white-space:nowrap}
-    .roi-row--sub .label{padding-left:18px;color:var(--grey);font-size:15px}
-    .roi-row--sub .value{font-size:17px;color:var(--grey)}
-    .roi-row--note .label{font-size:15px}
-    .roi-row--note .label small{display:block;font:500 13px/1.4 'IBM Plex Mono',monospace;color:var(--grey);margin-top:4px}
+    .roi-row .value{font:700 22px/1 'IBM Plex Mono',monospace;color:#fff;white-space:nowrap}
+    .roi-row--sub .label{padding-left:18px;color:var(--text);font-size:17px}
+    .roi-row--sub .value{font-size:19px}
+    .roi-row--note .label{font-size:19px}
+    .roi-row--note .label small{display:block;font:500 15px/1.4 'IBM Plex Mono',monospace;color:var(--text);margin-top:4px}
+    /* what is lost — red, so it reads apart from what is spent and saved */
+    .roi-row--loss .label{color:#fff}
+    .roi-row--loss .value{color:#ff8a80}
+    .roi-row--loss{border-left:3px solid var(--danger);padding-left:14px;margin-left:-20px;padding-right:0}
+    .roi-row--save .value{color:var(--sky)}
     .roi-row.highlight{background:var(--blue);color:#fff;margin:0 -20px;padding:14px 20px;border-radius:var(--r);border:0}
     .roi-row.highlight--first{margin-top:14px}
     .roi-row.highlight + .roi-row.highlight{margin-top:8px}
     .roi-row.highlight .label{color:#fff;font-weight:600}
     .roi-row.highlight .value{color:#fff;font-size:24px}
     /* ---- Slide 8: pilot CTA + contact card, identical to the Bridge deck ---- */
-    .next-grid{display:grid;grid-template-columns:1fr minmax(0,370px);gap:28px;flex:1;min-height:0;align-items:stretch}
+    .next-grid{display:grid;grid-template-columns:1fr minmax(0,410px);gap:28px;flex:1;min-height:0;align-items:stretch}
     .next-main{display:flex;flex-direction:column;justify-content:center;gap:20px;min-height:0}
     .cta-banner--pilot{background:var(--canvas);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);text-align:left;margin:0;display:flex;flex-direction:column;gap:14px;padding:28px 32px}
-    .pilot-tag{align-self:flex-start;font:700 26px/1 'Chakra Petch',sans-serif;color:var(--navy);background:var(--sky);padding:10px 16px;border-radius:var(--r)}
-    .cta-banner--pilot p{font:500 20px/1.45 'IBM Plex Sans',sans-serif;color:#fff}
+    .pilot-tag{align-self:flex-start;font:700 32px/1 'Chakra Petch',sans-serif;color:var(--navy);background:var(--sky);padding:10px 16px;border-radius:var(--r)}
+    .cta-banner--pilot p{font:500 24px/1.45 'IBM Plex Sans',sans-serif;color:#fff}
     .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .reason{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;display:flex;flex-direction:column;justify-content:center}
-    .reason h3{font-size:18px;margin-bottom:6px;color:var(--sky)}
-    .reason p{font-size:15px}
+    .reason h3{font-size:23px;margin-bottom:8px;color:var(--sky)}
+    .reason p{font-size:19px;line-height:1.45}
     .contact-card{background:var(--canvas);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:0}
     .contact-card__tag{font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
     .contact-card__photo{display:block;width:100%;flex:1 1 0;min-height:120px;max-height:260px;overflow:hidden;border-radius:var(--r)}
     .contact-card__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;filter:grayscale(100%) contrast(1.05) brightness(.95);transition:filter 400ms var(--ease)}
     .contact-card__photo:hover img{filter:none}
-    .contact-card__name{font:700 24px/1.15 'Chakra Petch',sans-serif;color:#fff;margin-top:8px}
+    .contact-card__name{font:700 28px/1.15 'Chakra Petch',sans-serif;color:#fff;margin-top:8px}
     .contact-card__name:hover{color:var(--sky)}
-    .contact-card__role{font:500 13px/1 'IBM Plex Mono',monospace;color:var(--text)}
+    .contact-card__role{font:500 15px/1 'IBM Plex Mono',monospace;color:var(--text)}
     .contact-card__links{display:flex;flex-direction:column;gap:8px;margin-top:10px;width:100%}
-    .contact-card__links a{display:flex;align-items:center;gap:10px;font:600 15px/1.2 'IBM Plex Sans',sans-serif;color:#fff;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);transition:border-color 200ms var(--ease),color 200ms var(--ease);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .contact-card__links a.contact-card__mail{font-size:13.5px;letter-spacing:-.01em}
+    .contact-card__links a{display:flex;align-items:center;gap:10px;font:600 17px/1.2 'IBM Plex Sans',sans-serif;color:#fff;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);transition:border-color 200ms var(--ease),color 200ms var(--ease);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .contact-card__links a.contact-card__mail{font-size:15px;letter-spacing:-.01em}
     .contact-card__links a:hover{border-color:var(--sky);color:var(--sky)}
     .contact-card__links span{flex:none;width:22px;text-align:center;font:700 14px/1 'IBM Plex Mono',monospace;color:var(--sky)}
     /* ---- Controls ---- */
@@ -232,6 +264,11 @@
       .leak-total__val{font-size:46px}
       .leak-head--good{order:4}.leak-item--good{order:5}
       .leak-item{font-size:16px}
+      .leak-vis{width:112px;height:63px}.leak-item--vis{gap:14px}
+      .calib-grid{grid-template-columns:1fr;gap:16px}
+      .phone{height:auto;max-height:none}
+      .flow-node--app{max-width:260px}
+      .install .flow{margin-bottom:22px}
       .case-grid{grid-template-columns:1fr;gap:18px}
       .case-steps{grid-template-rows:none;row-gap:24px}
       .case-step{grid-template-columns:1fr auto;padding:14px 16px;gap:10px}
@@ -279,7 +316,7 @@
     <div class="copy">
       <div class="brand"><a class="brand-link" href="https://sensweight.com/industries/beltscale/" target="_blank" rel="noopener" title="SensBELT"><img src="ucs-mark-white.png" alt="UCS — SensBELT"></a><strong>SensBELT</strong></div>
       <h1 data-i="t1">Stop paying for air on your conveyor</h1>
-      <p data-i="t2">Your belt cannot tell 500 tonnes an hour from zero. Your electricity bill can.</p>
+      <p data-i="t2">Every hour your belt runs empty costs you money. SensBELT sees it — and stops it.</p>
       <span class="patent" data-i="t3">PATENTED TECHNOLOGY · EP 4 524 526</span>
     </div>
   </section>
@@ -290,9 +327,9 @@
     <div class="body" style="gap:22px">
       <div class="leak-grid">
         <h3 class="leak-head leak-head--bad" data-i="t6">WITHOUT SensBELT</h3>
-        <p class="leak-item leak-item--bad r1" data-i="t7">The belt runs on after the last truck dumps — unnoticed for 45 minutes.</p>
-        <p class="leak-item leak-item--bad r2" data-i="t8">Three to four times a shift. A 75 kW drive turning air.</p>
-        <p class="leak-item leak-item--bad r3" data-i="t9">No way to check the belt scale without sending a technician.</p>
+        <p class="leak-item leak-item--bad r1 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><path class="lv-stroke" d="M18 46h114M18 66h114"/><circle class="lv-stroke" cx="18" cy="56" r="10"/><circle class="lv-stroke" cx="132" cy="56" r="10"/><text class="lv-t lv-t--big lv-t--bad" x="34" y="30">45 min</text></svg></span><span class="leak-item__txt" data-i="t7">The belt runs on after the last truck dumps — unnoticed for 45 minutes.</span></p>
+        <p class="leak-item leak-item--bad r2 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><rect class="lv-stroke" x="16" y="34" width="58" height="38" rx="4"/><path class="lv-stroke" d="M26 44v18M36 44v18M46 44v18M56 44v18"/><path class="lv-stroke" d="M74 53h16"/><circle class="lv-stroke" cx="99" cy="53" r="9"/><text class="lv-t" x="18" y="26">75 kW</text><text class="lv-t lv-t--big lv-t--bad" x="114" y="62">×4</text></svg></span><span class="leak-item__txt" data-i="t8">Three to four times a shift. A 75 kW drive turning air.</span></p>
+        <p class="leak-item leak-item--bad r3 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><path class="lv-dash" d="M14 70C44 70 44 30 78 34S108 60 120 40"/><circle class="lv-stroke" cx="14" cy="70" r="4"/><path class="lv-badline" d="M120 42c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19z"/><circle class="lv-bad" cx="120" cy="23" r="3.5"/></svg></span><span class="leak-item__txt" data-i="t9">No way to check the belt scale without sending a technician.</span></p>
         <div class="leak-total">
           <span class="leak-total__val" data-fit data-i="t10">€34,560</span>
           <span class="leak-total__lbl" data-i="t11">per belt, per year</span>
@@ -302,11 +339,11 @@
           </div>
         </div>
         <h3 class="leak-head leak-head--good" data-i="t16">WITH SensBELT</h3>
-        <p class="leak-item leak-item--good r1" data-i="t17">An empty belt is detected automatically — shutdown signal after 5 minutes.</p>
-        <p class="leak-item leak-item--good r2" data-i="t18">Calibration drift is tracked continuously — no site visits.</p>
-        <p class="leak-item leak-item--good r3" data-i="t19">Throughput verified from your phone.</p>
+        <p class="leak-item leak-item--good r1 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><path class="lv-stroke" d="M18 46h114M18 66h114"/><circle class="lv-stroke" cx="18" cy="56" r="10"/><circle class="lv-stroke" cx="132" cy="56" r="10"/><text class="lv-t lv-t--big lv-t--ok" x="20" y="30">5 min</text><path class="lv-okline" d="M117 14a11 11 0 1 0 14 0M124 8v11"/></svg></span><span class="leak-item__txt" data-i="t17">An empty belt is detected automatically — shutdown signal after 5 minutes.</span></p>
+        <p class="leak-item leak-item--good r2 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><rect class="lv-frame" x="8" y="30" width="134" height="30" rx="3"/><path class="lv-dash" d="M8 45h134"/><path class="lv-okline" d="M10 47L34 42L58 48L82 43L106 47L140 44"/><text class="lv-t lv-t--ok" x="8" y="20">±0.5%</text></svg></span><span class="leak-item__txt" data-i="t18">Calibration drift is tracked continuously — no site visits.</span></p>
+        <p class="leak-item leak-item--good r3 leak-item--vis"><span class="leak-vis" aria-hidden="true"><svg viewBox="0 0 150 84"><rect class="lv-stroke" x="44" y="4" width="62" height="76" rx="9"/><path class="lv-stroke" d="M68 72h14"/><text class="lv-t lv-t--big lv-t--ok" x="52" y="42">342</text><text class="lv-t" x="64" y="60">t/h</text></svg></span><span class="leak-item__txt" data-i="t19">Throughput verified from your phone.</span></p>
       </div>
-      <p class="slide-summary" data-i="t20">You would not leave your car engine running all night in the car park. Your belt does exactly that, every day.</p>
+      <p class="slide-summary" data-i="t20">An empty belt is an engine idling all night — and you pay for every hour.</p>
     </div>
     <div class="slide-foot">SensBELT</div>
   </section>
@@ -319,7 +356,7 @@
         <div class="case-step"><span class="case-step__lbl" data-i="t23">SITE</span><p data-i="t24">Aggregate quarry, two belt scales feeding a crusher. The control room saw ON/OFF, nothing else.</p><span class="case-step__fig" data-i="t25">2 belts</span></div>
         <div class="case-step case-step--bad"><span class="case-step__lbl" data-i="t26">FAILURE</span><p data-i="t27">Belt #1 ran empty 2.65 hours a day. Nothing looked broken, so nobody looked.</p><span class="case-step__fig case-step__fig--bad" data-i="t28">847 h</span></div>
         <div class="case-step case-step--bad"><span class="case-step__lbl" data-i="t29">IMPACT</span><p data-i="t30">Energy burned on air, plus 14 months of extra wear — a €38,000 belt replaced early.</p><span class="case-step__fig case-step__fig--bad" data-i="t31">€11,430</span></div>
-        <div class="case-step case-step--ok"><span class="case-step__lbl" data-i="t32">FIX</span><p data-i="t33">No load for 5 minutes → shutdown signal to the VFD. Ghost running gone by week 2.</p><span class="case-step__fig case-step__fig--ok" data-i="t34">≈ 0 h</span></div>
+        <div class="case-step case-step--ok"><span class="case-step__lbl" data-i="t32">FIX</span><p data-i="t33">No load for 5 minutes → shutdown signal to the VFD. With UCS: almost zero loss.</p><span class="case-step__fig case-step__fig--ok" data-i="t34">≈ 0 h</span></div>
       </div>
       <div class="case-media">
         <figure class="case-fig"><img loading="lazy" src="belt-detail.jpg" alt="Conveyor belt running with no material on it"><figcaption data-i="t35">The problem: a belt running with nothing on it</figcaption></figure>
@@ -340,14 +377,12 @@
         <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="flow-node"><div class="flow-card"><img src="diagram-x3.jpg" alt="UCS-X3 edge gateway"></div><span class="flow-lbl" data-i="t41">Edge gateway</span><span class="flow-model">UCS-X3</span></div>
         <span class="flow-arrow flow-arrow--dashed"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
-        <div class="flow-node"><div class="flow-card"><img src="diagram-cloud.jpg" alt="UCS Cloud"></div><span class="flow-lbl">UCS Cloud</span><span class="flow-model">&nbsp;</span></div>
-        <span class="flow-arrow flow-arrow--api"><small>REST API</small><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
-        <div class="flow-node"><div class="flow-card"><img src="diagram-pc.jpg" alt="Dashboard on a PC"></div><span class="flow-lbl" data-i="t42">HMI / PC / mobile</span><span class="flow-model">&nbsp;</span></div>
+        <div class="flow-node flow-node--app"><div class="flow-card flow-card--app"><img src="diagram-cloud.jpg" alt="UCS Cloud"><img src="diagram-pc.jpg" alt="Dashboard on a PC"></div><span class="flow-lbl" data-i="t42">UCS application</span><span class="flow-model" data-i="t118">UCS Cloud + HMI / PC / mobile</span></div>
       </div>
       <div class="steps-row">
-        <div class="step"><span class="step__num">01</span><span class="step__t" data-i="t43">Connect</span><span class="step__d" data-i="t44">One device into the indicator's RS-232/485 port. No belt stoppage, no recalibration.</span></div>
-        <div class="step"><span class="step__num">02</span><span class="step__t" data-i="t45">Transmit</span><span class="step__d" data-i="t46">UCS-X3 sends the data over a secure wireless link. Temperature and vibration optional.</span></div>
-        <div class="step"><span class="step__num">03</span><span class="step__t" data-i="t47">See</span><span class="step__d" data-i="t48">Live throughput, empty-belt detection, drift alerts and energy analytics, on any device.</span></div>
+        <div class="step"><span class="step__num">01</span><span class="step__t" data-i="t43">Connect</span><span class="step__d" data-i="t44">One device on the indicator's RS-232/485 port.</span></div>
+        <div class="step"><span class="step__num">02</span><span class="step__t" data-i="t45">Transmit</span><span class="step__d" data-i="t46">UCS-X3 sends the data over a secure wireless link.</span></div>
+        <div class="step"><span class="step__num">03</span><span class="step__t" data-i="t47">See</span><span class="step__d" data-i="t48">Throughput, empty-belt alerts and drift — on any device.</span></div>
       </div>
       <p class="slide-summary" data-i="t49">Running in 2 hours. No belt stoppage. No recalibration. One device, one cable.</p>
     </div>
@@ -402,11 +437,11 @@
   <!-- SLIDE 6 — CALIBRATION -->
   <section class="slide">
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t67">CALIBRATION TRUTH</div><h2 data-i="t68">Is your belt scale still accurate?</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/industries/beltscale/" target="_blank" rel="noopener" title="SensBELT"><img src="ucs-mark-white.png" alt="UCS — SensBELT"></a></div></div>
-    <div class="body" style="gap:20px"><div class="case-grid" style="grid-template-columns:52fr 48fr">
-      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:0">
+    <div class="body"><div class="calib-grid">
+      <div class="calib-left">
         <div class="panel">
           <h3 data-i="t69">Your indicator says “342 t/h”</h3>
-          <p style="margin-top:8px" data-i="t70">Is it right? SensBELT checks continuously, so you do not have to send someone to find out.</p>
+          <p style="margin-top:8px;font-size:18px" data-i="t70">Is it right? SensBELT checks continuously, so you do not have to send someone to find out.</p>
         </div>
         <div class="tracks">
           <div class="track">
@@ -420,11 +455,6 @@
             <span class="track__txt" data-i="t74">Is the full-scale reading still correct?</span>
           </div>
           <div class="track">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-5 3 10 3-8 2 5 2-3h5"/></svg>
-            <span class="track__name" data-i="t75">Signal noise</span>
-            <span class="track__txt" data-i="t76">Is the load cell starting to degrade?</span>
-          </div>
-          <div class="track">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M7.5 6.5a7 7 0 1 0 9 0"/></svg>
             <span class="track__name" data-i="t77">Disconnection &amp; overload</span>
             <span class="track__txt" data-i="t78">Every event logged and timestamped</span>
@@ -432,26 +462,32 @@
         </div>
       </div>
       <div class="drift-card">
-        <svg class="drift" viewBox="0 0 480 280" role="img" aria-label="Illustration: readings drifting away from the historical baseline, alert raised weeks before the tolerance limit">
+        <h3 data-i="t127">Zero drift on an empty belt</h3>
+        <svg class="drift" viewBox="0 0 480 280" role="img" aria-label="Illustration: the empty-belt zero reading drifting away from zero, alert raised weeks before the tolerance limit">
           <rect x="40" y="96" width="420" height="56" fill="rgba(220,229,244,.06)" stroke="rgba(220,229,244,.18)"/>
-          <line x1="40" y1="124" x2="460" y2="124" stroke="#7ea4d8" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <line x1="40" y1="60" x2="460" y2="60" stroke="#bf4b41" stroke-width="1.5"/>
-          <polyline points="40,126 90,122 140,127 190,121 240,118 280,110 320,100 360,88 400,76 440,64" fill="none" stroke="#7ed3f0" stroke-width="2.5"/>
+          <line x1="40" y1="124" x2="460" y2="124" stroke="#dce5f4" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <line x1="40" y1="60" x2="460" y2="60" stroke="#bf4b41" stroke-width="2"/>
+          <polyline points="40,126 90,122 140,127 190,121 240,118 280,110 320,100 360,88 400,76 440,64" fill="none" stroke="#7ed3f0" stroke-width="3"/>
           <line x1="320" y1="40" x2="320" y2="230" stroke="#c98a2e" stroke-width="1.5"/>
-          <circle cx="320" cy="100" r="5" fill="#c98a2e"/>
-          <text x="44" y="52" font-family="IBM Plex Mono,monospace" font-size="11" fill="#bf4b41">±0.5% tolerance</text>
-          <text x="44" y="146" font-family="IBM Plex Mono,monospace" font-size="11" fill="#dce5f4">historical baseline</text>
-          <text x="326" y="222" font-family="IBM Plex Mono,monospace" font-size="11" fill="#c98a2e">alert</text>
-          <text x="326" y="236" font-family="IBM Plex Mono,monospace" font-size="11" fill="#c98a2e">4–6 weeks early</text>
+          <circle cx="320" cy="100" r="6" fill="#c98a2e"/>
+          <text x="44" y="50" font-family="IBM Plex Mono,monospace" font-size="15" fill="#ff8a80" data-i="t121">±0.5% tolerance</text>
+          <text x="44" y="148" font-family="IBM Plex Mono,monospace" font-size="15" fill="#dce5f4" data-i="t122">zero point — empty belt</text>
+          <text x="328" y="206" font-family="IBM Plex Mono,monospace" font-size="15" fill="#e0a64a" data-i="t123">alert</text>
+          <text x="328" y="224" font-family="IBM Plex Mono,monospace" font-size="15" fill="#e0a64a" data-i="t124">4–6 weeks early</text>
           <line x1="40" y1="250" x2="460" y2="250" stroke="rgba(220,229,244,.3)"/>
-          <text x="40" y="270" font-family="IBM Plex Mono,monospace" font-size="10" fill="#7ea4d8">time →</text>
-          <text x="460" y="270" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#7ea4d8">illustration</text>
+          <text x="40" y="272" font-family="IBM Plex Mono,monospace" font-size="13" fill="#dce5f4" data-i="t125">time →</text>
+          <text x="460" y="272" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13" fill="#dce5f4" data-i="t126">illustration</text>
         </svg>
         <div class="cap" data-i="t79">Today's readings are compared with your own historical baseline — the alert comes 4–6 weeks before the tolerance is breached.</div>
       </div>
-    </div>
-    <p class="slide-summary" data-i="t80">Based on the current degradation pattern, LC2 will exceed the ±0.5% accuracy threshold in about 6 weeks. Schedule the calibration.</p>
-    </div>
+      <div class="phone" aria-label="Phone showing the UCS AI assistant">
+        <div class="phone__screen">
+          <span class="phone__app" data-i="t119">UCS AI assistant</span>
+          <div class="phone__q" data-i="t120">Is LC2 still accurate?</div>
+          <div class="phone__a" data-i="t80">Based on the current degradation pattern, LC2 will exceed the ±0.5% accuracy threshold in about 6 weeks. Schedule the calibration.</div>
+        </div>
+      </div>
+    </div></div>
     <div class="slide-foot">SensBELT</div>
   </section>
 
@@ -471,16 +507,16 @@
           </dl>
         </div>
         <div class="roi-table">
-          <div class="roi-row"><span class="label" data-i="t92">Annual risk without SensBELT</span><span class="value" data-i="t93">€34,560</span></div>
-          <div class="roi-row roi-row--sub"><span class="label" data-i="t94">Wasted electricity</span><span class="value" data-i="t95">€12,960</span></div>
-          <div class="roi-row roi-row--sub"><span class="label" data-i="t96">Accelerated belt and roller wear</span><span class="value" data-i="t97">€21,600</span></div>
+          <div class="roi-row roi-row--loss"><span class="label" data-i="t92">Annual risk without SensBELT</span><span class="value" data-i="t93">€34,560</span></div>
+          <div class="roi-row roi-row--sub roi-row--loss"><span class="label" data-i="t94">Wasted electricity</span><span class="value" data-i="t95">€12,960</span></div>
+          <div class="roi-row roi-row--sub roi-row--loss"><span class="label" data-i="t96">Accelerated belt and roller wear</span><span class="value" data-i="t97">€21,600</span></div>
           <div class="roi-row roi-row--note"><span class="label" data-i="t98">UCS investment, year 1<small>UCS-X3 €600 + dashboard setup €800 + service €1,188</small></span><span class="value" data-i="t99">€2,588</span></div>
-          <div class="roi-row"><span class="label" data-i="t100">Expected annual savings</span><span class="value" data-i="t101">€26,496</span></div>
+          <div class="roi-row roi-row--save"><span class="label" data-i="t100">Expected annual savings</span><span class="value" data-i="t101">€26,496</span></div>
           <div class="roi-row highlight highlight--first"><span class="label" data-i="t102">Payback period</span><span class="value" data-i="t103">36 days</span></div>
           <div class="roi-row highlight"><span class="label" data-i="t104">Year 1 ROI</span><span class="value">924%</span></div>
         </div>
       </div>
-      <p class="slide-summary" data-i="t105">One unnecessary technician visit costs €142. The system costs €59–99 a month. It pays for itself by avoiding a single wasted trip — everything after that is profit.</p>
+      <p class="slide-summary" data-i="t105">The system costs €59–€99 a month — less than one wasted technician visit (€142).</p>
     </div>
     <div class="slide-foot">SensBELT</div>
   </section>
@@ -532,7 +568,7 @@ var tx=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clie
 var T={
 en:{
 t1:"Stop paying for air on your conveyor",
-t2:"Your belt cannot tell 500 tonnes an hour from zero. Your electricity bill can.",
+t2:"Every hour your belt runs empty costs you money. SensBELT sees it — and stops it.",
 t3:"PATENTED TECHNOLOGY · EP 4 524 526",
 t4:"THE GHOST BELT",
 t5:"The most expensive machine that does nothing",
@@ -550,7 +586,7 @@ t16:"WITH SensBELT",
 t17:"An empty belt is detected automatically — shutdown signal after 5 minutes.",
 t18:"Calibration drift is tracked continuously — no site visits.",
 t19:"Throughput verified from your phone.",
-t20:"You would not leave your car engine running all night in the car park. Your belt does exactly that, every day.",
+t20:"An empty belt is an engine idling all night — and you pay for every hour.",
 t21:"FIELD EVIDENCE",
 t22:"A quarry found 847 hours of ghost running in one year",
 t23:"SITE",
@@ -563,7 +599,7 @@ t29:"IMPACT",
 t30:"Energy burned on air, plus 14 months of extra wear — a {€38000} belt replaced early.",
 t31:"{€11430}",
 t32:"FIX",
-t33:"No load for 5 minutes → shutdown signal to the VFD. Ghost running gone by week 2.",
+t33:"No load for 5 minutes → shutdown signal to the VFD. With UCS: almost zero loss.",
 t34:"≈ 0 h",
 t35:"The problem: a belt running with nothing on it",
 t36:"The fix: one UCS-X3 on the existing indicator",
@@ -572,13 +608,13 @@ t38:"Plugs into your existing belt scale",
 t39:"Belt-scale load cells",
 t40:"Indicator",
 t41:"Edge gateway",
-t42:"HMI / PC / mobile",
+t42:"UCS application",
 t43:"Connect",
-t44:"One device into the indicator's RS-232/485 port. No belt stoppage, no recalibration.",
+t44:"One device on the indicator's RS-232/485 port.",
 t45:"Transmit",
-t46:"UCS-X3 sends the data over a secure wireless link. Temperature and vibration optional.",
+t46:"UCS-X3 sends the data over a secure wireless link.",
 t47:"See",
-t48:"Live throughput, empty-belt detection, drift alerts and energy analytics, on any device.",
+t48:"Throughput, empty-belt alerts and drift — on any device.",
 t49:"Running in 2 hours. No belt stoppage. No recalibration. One device, one cable.",
 t50:"YOUR BELT, TRANSPARENT",
 t51:"See every tonne, every minute",
@@ -635,7 +671,7 @@ t101:"{€26496}",
 t102:"Payback period",
 t103:"36 days",
 t104:"Year 1 ROI",
-t105:"One unnecessary technician visit costs {€142}. The system costs {€59}–{€99} a month. It pays for itself by avoiding a single wasted trip — everything after that is profit.",
+t105:"The system costs {€59}–{€99} a month — less than one wasted technician visit ({€142}).",
 t106:"NEXT STEP",
 t107:"Prove it on your busiest conveyor",
 t108:"30-DAY FREE PILOT",
@@ -647,11 +683,21 @@ t113:"Continuous calibration checks without site visits.",
 t114:"Extend belt life",
 t115:"Fewer wear hours. The belt is replaced on schedule, not 14 months early.",
 t116:"Your contact",
-t117:"Chief Operating Officer"
+t117:"Chief Operating Officer",
+t118:"UCS Cloud + HMI / PC / mobile",
+t119:"UCS AI assistant",
+t120:"Is LC2 still accurate?",
+t121:"±0.5% tolerance",
+t122:"zero point — empty belt",
+t123:"alert",
+t124:"4–6 weeks early",
+t125:"time →",
+t126:"illustration",
+t127:"Zero drift on an empty belt"
 },
 cs:{
 t1:"Přestaňte platit za vzduch na dopravníku",
-t2:"Váš pás nepozná rozdíl mezi 500 tunami za hodinu a nulou. Váš účet za elektřinu ano.",
+t2:"Každá hodina, kdy pás běží naprázdno, vás stojí peníze. SensBELT ji vidí — a zastaví.",
 t3:"PATENTOVANÁ TECHNOLOGIE · EP 4 524 526",
 t4:"PÁS, KTERÝ BĚŽÍ NAPRÁZDNO",
 t5:"Nejdražší stroj, který nedělá nic",
@@ -669,7 +715,7 @@ t16:"SE SensBELT",
 t17:"Prázdný pás se detekuje automaticky — signál k vypnutí po 5 minutách.",
 t18:"Drift kalibrace se sleduje průběžně — bez výjezdů na místo.",
 t19:"Průtok ověříte z telefonu.",
-t20:"Auto byste přes noc se zapnutým motorem na parkovišti nenechali. Váš pás to dělá každý den.",
+t20:"Prázdný pás je motor, který celou noc běží naprázdno — a vy platíte každou hodinu.",
 t21:"DŮKAZY Z TERÉNU",
 t22:"Lom našel 847 hodin běhu naprázdno za jediný rok",
 t23:"MÍSTO",
@@ -682,7 +728,7 @@ t29:"DOPAD",
 t30:"Energie spotřebovaná na vzduch a 14 měsíců opotřebení navíc — pás za {€38000} vyměněný předčasně.",
 t31:"{€11430}",
 t32:"ŘEŠENÍ",
-t33:"Bez zátěže 5 minut → signál k vypnutí do měniče. Ve 2. týdnu byl běh naprázdno pryč.",
+t33:"Bez zátěže 5 minut → signál k vypnutí do měniče. S UCS: téměř nulová ztráta.",
 t34:"≈ 0 h",
 t35:"Problém: pás, který běží a nic neveze",
 t36:"Řešení: jedna UCS-X3 na stávajícím indikátoru",
@@ -691,13 +737,13 @@ t38:"Připojí se k vaší stávající pásové váze",
 t39:"Tenzometry pásové váhy",
 t40:"Indikátor",
 t41:"Edge brána",
-t42:"HMI / PC / mobil",
+t42:"Aplikace UCS",
 t43:"Připojit",
-t44:"Jedno zařízení do portu RS-232/485 indikátoru. Žádné zastavení pásu, žádná rekalibrace.",
+t44:"Jedno zařízení na port RS-232/485 indikátoru.",
 t45:"Přenášet",
-t46:"UCS-X3 posílá data zabezpečeným bezdrátovým spojením. Teplota a vibrace volitelně.",
+t46:"UCS-X3 posílá data zabezpečeným bezdrátovým spojením.",
 t47:"Vídet",
-t48:"Živý průtok, detekce prázdného pásu, upozornění na drift a energetická analytika — na jakémkoli zařízení.",
+t48:"Průtok, upozornění na prázdný pás a drift — na jakémkoli zařízení.",
 t49:"V provozu za 2 hodiny. Žádné zastavení pásu. Žádná rekalibrace. Jedno zařízení, jeden kabel.",
 t50:"VÁŠ PÁS, TRANSPARENTNĚ",
 t51:"Sledujte každou tunu, každou minutu",
@@ -754,7 +800,7 @@ t101:"{€26496}",
 t102:"Doba návratnosti",
 t103:"36 dní",
 t104:"ROI 1. rok",
-t105:"Jeden zbytečný výjezd technika stojí {€142}. Systém stojí {€59}–{€99} měsíčně. Zaplatí se tím, že předejde jediné zbytečné cestě — všechno další už je zisk.",
+t105:"Systém stojí {€59}–{€99} měsíčně — méně než jeden zbytečný výjezd technika ({€142}).",
 t106:"DALŠÍ KROK",
 t107:"Ověřte si to na svém nejvíce vytíženém dopravníku",
 t108:"30 DNÍ PILOT ZDARMA",
@@ -766,11 +812,21 @@ t113:"Průběžná kontrola kalibrace bez výjezdů na místo.",
 t114:"Delší životnost pásu",
 t115:"Méně hodin opotřebení. Pás se vymění podle plánu, ne o 14 měsíců dříve.",
 t116:"Váš kontakt",
-t117:"Provozní ředitel"
+t117:"Provozní ředitel",
+t118:"UCS Cloud + HMI / PC / mobil",
+t119:"AI asistent UCS",
+t120:"Je LC2 pořád přesná?",
+t121:"tolerance ±0,5 %",
+t122:"nulový bod — prázdný pás",
+t123:"upozornění",
+t124:"o 4–6 týdnů dříve",
+t125:"čas →",
+t126:"ilustrace",
+t127:"Drift nuly na prázdném pásu"
 },
 sr:{
 t1:"Prestanite da plaćate vazduh na transporteru",
-t2:"Vaša traka ne razlikuje 500 tona na sat od nule. Vaš račun za struju razlikuje.",
+t2:"Svaki sat koji traka radi prazna košta vas novca. SensBELT to vidi — i zaustavlja.",
 t3:"PATENTIRANA TEHNOLOGIJA · EP 4 524 526",
 t4:"TRAKA KOJA RADI PRAZNA",
 t5:"Najskuplja mašina koja ne radi ništa",
@@ -788,7 +844,7 @@ t16:"SA SensBELT",
 t17:"Prazna traka se otkriva automatski — signal za isključenje posle 5 minuta.",
 t18:"Drift kalibracije se prati kontinuirano — bez izlazaka na teren.",
 t19:"Protok proveravate sa telefona.",
-t20:"Ne biste ostavili auto da radi celu noć na parkingu. Vaša traka to radi svakog dana.",
+t20:"Prazna traka je motor koji cele noći radi u prazno — a vi plaćate svaki sat.",
 t21:"DOKAZI SA TERENA",
 t22:"Kamenolom je našao 847 sati praznog rada za godinu dana",
 t23:"LOKACIJA",
@@ -801,7 +857,7 @@ t29:"POSLEDICA",
 t30:"Energija potrošena na vazduh i 14 meseci dodatnog habanja — traka od {€38000} zamenjena prerano.",
 t31:"{€11430}",
 t32:"REŠENJE",
-t33:"Bez tereta 5 minuta → signal za isključenje ka frekventnom regulatoru. U 2. nedelji prazan rad je nestao.",
+t33:"Bez tereta 5 minuta → signal za isključenje ka frekventnom regulatoru. Sa UCS: gotovo nulti gubitak.",
 t34:"≈ 0 h",
 t35:"Problem: traka koja radi, a ništa ne nosi",
 t36:"Rešenje: jedan UCS-X3 na postojećem indikatoru",
@@ -810,13 +866,13 @@ t38:"Priključuje se na vašu postojeću tračnu vagu",
 t39:"Merne ćelije tračne vage",
 t40:"Indikator",
 t41:"Edge gateway",
-t42:"HMI / PC / mobilni",
+t42:"UCS aplikacija",
 t43:"Povezati",
-t44:"Jedan uređaj u RS-232/485 port indikatora. Bez zaustavljanja trake, bez rekalibracije.",
+t44:"Jedan uređaj na RS-232/485 port indikatora.",
 t45:"Prenositi",
-t46:"UCS-X3 šalje podatke preko bezbedne bežične veze. Temperatura i vibracije opciono.",
+t46:"UCS-X3 šalje podatke preko bezbedne bežične veze.",
 t47:"Videti",
-t48:"Živi protok, detekcija prazne trake, upozorenja o driftu i energetska analitika — na bilo kom uređaju.",
+t48:"Protok, upozorenja o praznoj traci i drift — na bilo kom uređaju.",
 t49:"Radi za 2 sata. Bez zaustavljanja trake. Bez rekalibracije. Jedan uređaj, jedan kabl.",
 t50:"VAŠA TRAKA, TRANSPARENTNA",
 t51:"Pratite svaku tonu, svaki minut",
@@ -873,7 +929,7 @@ t101:"{€26496}",
 t102:"Period povraćaja",
 t103:"36 dana",
 t104:"ROI 1. godina",
-t105:"Jedna nepotrebna poseta tehničara košta {€142}. Sistem košta {€59}–{€99} mesečno. Isplati se izbegavanjem jednog uzaludnog puta — sve posle toga je profit.",
+t105:"Sistem košta {€59}–{€99} mesečno — manje od jedne nepotrebne posete tehničara ({€142}).",
 t106:"SLEDEĆI KORAK",
 t107:"Dokažite na svom najopterećenijem transporteru",
 t108:"30 DANA BESPLATNOG PILOTA",
@@ -885,7 +941,17 @@ t113:"Kontinuirana provera kalibracije bez izlazaka na teren.",
 t114:"Duži vek trake",
 t115:"Manje sati habanja. Traka se menja po planu, ne 14 meseci ranije.",
 t116:"Vaš kontakt",
-t117:"Operativni direktor"
+t117:"Operativni direktor",
+t118:"UCS Cloud + HMI / PC / mobilni",
+t119:"UCS AI asistent",
+t120:"Da li je LC2 još uvek tačna?",
+t121:"tolerancija ±0,5%",
+t122:"nulta tačka — prazna traka",
+t123:"upozorenje",
+t124:"4–6 nedelja ranije",
+t125:"vreme →",
+t126:"ilustracija",
+t127:"Drift nule na praznoj traci"
 }
 };
 
