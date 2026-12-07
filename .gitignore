@@ -10,3 +10,6 @@ references/*.json
 
 # Generated CS/PL pages for unifiedcloudsensors.com (scripts/build-i18n.js)
 unifiedcloudsensors/_i18n/
+
+# Photos copied from colleagues' Google Drive folders (customer sites, not for git)
+references/drive-photos/
