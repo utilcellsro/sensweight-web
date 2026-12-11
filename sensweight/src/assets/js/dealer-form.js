@@ -30,6 +30,8 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (result) {
         if (!result.ok) throw new Error(result.body && result.body.error || 'Request failed');
         setStatus("Thanks — we've received your request and will be in touch shortly.", false);
+        // GA4 lead event; a no-op unless the visitor accepted analytics.
+        if (window.ucsTrackLead) window.ucsTrackLead('dealer');
         form.reset();
       })
       .catch(function () {

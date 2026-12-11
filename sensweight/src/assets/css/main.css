@@ -924,3 +924,34 @@ h3, h4 { font-weight: 600; }
   color: var(--sky); text-decoration: none; margin-top: auto; padding-top: 4px;
 }
 .news-link:hover { text-decoration: underline; }
+
+/* ── Cookie banner (INFRA-808, assets/js/consent.js) ─────────────────────
+   Accept and Reject share one style on purpose: refusing must be as easy and
+   as visible as accepting, or the consent is not freely given. */
+.cookie-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000;
+  max-width: 720px; margin: 0 auto; padding: 18px 20px;
+  display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap;
+  background: var(--navy); color: var(--blue-pale);
+  border: 1px solid var(--rule); border-radius: var(--r);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  font-family: var(--font); font-size: 14px; line-height: 1.55;
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner-text { flex: 1 1 320px; margin: 0; }
+.cookie-banner-text a { color: var(--sky); }
+.cookie-banner-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+.cookie-btn {
+  min-width: 112px; height: 44px; padding: 0 20px; cursor: pointer;
+  border-radius: var(--r); border: 1px solid var(--blue);
+  background: var(--blue); color: #fff;
+  font-family: var(--font); font-size: 14px; font-weight: 600;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.cookie-btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.cookie-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .cookie-banner { left: 8px; right: 8px; bottom: 8px; padding: 16px; }
+  .cookie-banner-actions { width: 100%; }
+  .cookie-btn { flex: 1 1 0; }
+}

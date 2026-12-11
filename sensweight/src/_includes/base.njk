@@ -142,6 +142,19 @@
 {% include "breadcrumb.njk" %}
 {{ content | safe }}
 {% include "footer.njk" %}
+{% if site.gaMeasurementId %}
+{#- Hidden until consent.js decides it is needed, so a returning visitor who
+    already chose never sees it flash. The privacy page is English-only, so
+    its link is deliberately not localised. -#}
+<div id="cookie-banner" class="cookie-banner" data-ga-id="{{ site.gaMeasurementId }}" role="region" aria-label="{{ t.ui.cookie_settings }}" hidden>
+  <p class="cookie-banner-text">{{ t.consent.text }} <a href="/privacy/#cookies">{{ t.consent.more }}</a></p>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-btn" data-consent="reject">{{ t.consent.reject }}</button>
+    <button type="button" class="cookie-btn" data-consent="accept">{{ t.consent.accept }}</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+{% endif %}
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.nav-links a').forEach(function(a) {

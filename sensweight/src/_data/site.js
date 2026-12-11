@@ -27,6 +27,11 @@ module.exports = {
   // via the Cloudflare API, scoped to the sensweight.com domain.
   turnstileSiteKey: "0x4AAAAAAE-ojNPnvjut91t_",
 
+  // Google Analytics 4 measurement ID (stream "sensweight.com", INFRA-808).
+  // Public value. Only loaded after the visitor accepts the cookie banner —
+  // see assets/js/consent.js. Empty string = no banner, no analytics.
+  gaMeasurementId: "G-J3FGLDK1BK",
+
   // ── /admin/ news publisher ────────────────────────────────────────────
   // Cognito user-pool app client for the news publisher. Like the Turnstile
   // site key above, the client id is a PUBLIC value: it identifies the app,

@@ -24,6 +24,16 @@ const en = {
     company: "Company",
     language: "Language",
     og_locale: "en_GB",
+    cookie_settings: "Cookie settings",
+  },
+
+  // Cookie banner (base.njk + assets/js/consent.js). Accept and Reject must
+  // stay equally easy — same size, same prominence.
+  consent: {
+    text: "We'd like to use Google Analytics to see how visitors use this site. It sets cookies only if you accept.",
+    accept: "Accept",
+    reject: "Reject",
+    more: "Privacy Policy",
   },
 
   // Per-page <title> and meta description, keyed by the page's own `route`.

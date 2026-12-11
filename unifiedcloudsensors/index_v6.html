@@ -171,6 +171,34 @@
       .modal-form-row { grid-template-columns: 1fr !important; }
     }
 
+    /* Cookie banner (INFRA-808). Accept and Reject share one style on purpose:
+       refusing must be as easy and as visible as accepting. */
+    .cookie-banner {
+      position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000;
+      max-width: 720px; margin: 0 auto; padding: 18px 20px;
+      display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap;
+      background: #1D2C49; color: #DCE5F4; border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.3);
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; line-height: 1.55;
+    }
+    .cookie-banner[hidden] { display: none; }
+    .cookie-banner-text { flex: 1 1 320px; margin: 0; }
+    .cookie-banner-text a { color: #7ED3F0; }
+    .cookie-banner-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+    .cookie-btn {
+      min-width: 112px; height: 44px; padding: 0 20px; cursor: pointer;
+      border-radius: 6px; border: 1px solid #476DB8; background: #476DB8; color: #fff;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 600;
+    }
+    .cookie-btn:hover { background: #2F4D89; border-color: #2F4D89; }
+    .cookie-btn:focus-visible { outline: 2px solid #7ED3F0; outline-offset: 2px; }
+    .cookie-settings-link { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: #6F6F6E; text-decoration: underline; }
+    @media (max-width: 560px) {
+      .cookie-banner { left: 8px; right: 8px; bottom: 8px; padding: 16px; }
+      .cookie-banner-actions { width: 100%; }
+      .cookie-btn { flex: 1 1 0; }
+    }
+
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -481,6 +509,8 @@
         .then(function () {
           form.querySelectorAll('input, textarea, button').forEach(function (el) { el.style.display = 'none'; });
           thanks.textContent = "Thanks — we've received your message and will be in touch.";
+          // GA4 lead event; a no-op unless the visitor accepted analytics.
+          if (window.ucsTrackLead) window.ucsTrackLead(formName);
           thanks.style.color = '#476DB8';
           thanks.style.display = 'block';
         })
@@ -554,7 +584,10 @@
 
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6F6F6E; padding: 24px 0 48px;">
         <span>© 2026 Unified Cloud Sensors, s.r.o. — All rights reserved.</span>
-        <a href="privacy-policy.html" style="color: #6F6F6E;">Privacy Policy</a>
+        <span style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <a href="privacy-policy.html" style="color: #6F6F6E;">Privacy Policy</a>
+          <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button>
+        </span>
       </div>
     </div>
   </div>
@@ -619,6 +652,112 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeModal('contact'); closeModal('careers'); }
   });
+</script>
+
+<!-- COOKIE BANNER (INFRA-808). Hidden until the script below decides it is needed.
+     The script is an inline copy of sensweight/src/assets/js/consent.js; keep the two in step.
+     Nothing is loaded from Google until the visitor clicks Accept. -->
+<div id="cookie-banner" class="cookie-banner" data-ga-id="G-KJ9MX3HYS3" role="region" aria-label="Cookie settings" hidden>
+  <p class="cookie-banner-text">We'd like to use Google Analytics to see how visitors use this site. It sets cookies only if you accept. <a href="privacy-policy.html#cookies">Privacy Policy</a></p>
+  <div class="cookie-banner-actions">
+    <button type="button" class="cookie-btn" data-consent="reject">Reject</button>
+    <button type="button" class="cookie-btn" data-consent="accept">Accept</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'ucs_analytics_consent';
+    var MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    var GA_ID = banner.getAttribute('data-ga-id');
+    var loaded = false;
+  
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY));
+        if (v && (v.c === 'granted' || v.c === 'denied') && Date.now() - v.t < MAX_AGE_MS) return v.c;
+      } catch (e) { /* storage blocked or malformed: treat as no choice yet */ }
+      return null;
+    }
+  
+    function write(choice) {
+      try { localStorage.setItem(KEY, JSON.stringify({ c: choice, t: Date.now() })); } catch (e) {}
+    }
+  
+    function loadGA() {
+      if (loaded || !GA_ID) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+    }
+  
+    // _ga / _ga_<stream> are set on the registrable domain (e.g. .sensweight.com),
+    // so try every parent domain of the current host.
+    function clearGACookies() {
+      var parts = location.hostname.split('.');
+      var names = document.cookie.split(';')
+        .map(function (c) { return c.split('=')[0].trim(); })
+        .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid'; });
+      names.forEach(function (name) {
+        for (var i = 0; i < parts.length - 1; i++) {
+          var domain = parts.slice(i).join('.');
+          document.cookie = name + '=; Max-Age=0; path=/; domain=.' + domain;
+        }
+        document.cookie = name + '=; Max-Age=0; path=/';
+      });
+    }
+  
+    function show() { banner.hidden = false; }
+    function hide() { banner.hidden = true; }
+  
+    function decide(choice) {
+      var before = read();
+      write(choice);
+      hide();
+      if (choice === 'granted') {
+        loadGA();
+      } else if (before === 'granted' || loaded) {
+        // Stop the running tag from writing its cookies back before the reload.
+        if (loaded) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearGACookies();
+        // gtag.js is already running in this page and cannot be unloaded.
+        location.reload();
+      }
+    }
+  
+    window.ucsTrackLead = function (formName) {
+      if (loaded && window.gtag) window.gtag('event', 'generate_lead', { form_name: formName });
+    };
+  
+    banner.querySelector('[data-consent="accept"]').addEventListener('click', function () { decide('granted'); });
+    banner.querySelector('[data-consent="reject"]').addEventListener('click', function () { decide('denied'); });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-cookie-settings]');
+      if (t) { e.preventDefault(); show(); }
+    });
+  
+    var choice = read();
+    if (choice === 'granted') loadGA();
+    else if (choice === null) show();
+    // Link target for pages without the banner (unifiedcloudsensors.com's privacy page).
+    if (location.hash === '#cookie-settings') show();
+  })();
 </script>
 
 </body>
