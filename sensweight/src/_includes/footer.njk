@@ -31,6 +31,7 @@
         {# Both legal pages are English-only, so these hrefs are deliberately not localised. #}
         <a href="/privacy/">{{ t.ui.privacy }}</a>
         <a href="/terms/">{{ t.ui.terms }}</a>
+        {% if site.gaMeasurementId %}<a href="/privacy/#cookies" data-cookie-settings>{{ t.ui.cookie_settings }}</a>{% endif %}
       </nav>
     </div>
     <div class="footer-bottom">
