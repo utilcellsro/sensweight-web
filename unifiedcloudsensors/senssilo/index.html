@@ -22,7 +22,7 @@
     .deck{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:70px 18px 20px}
     .stage{position:relative;aspect-ratio:16/9;width:min(calc(100vw - 36px),calc((100vh - 100px)*16/9));overflow:hidden;background:var(--navy);box-shadow:var(--shadow);border-radius:var(--r);border:1px solid rgba(220,229,244,.08)}
     /* Fixed 1600x900 design canvas, scaled to fit the stage (2026-10-02: laptop screens overflowed) */
-    .canvas{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--k,1))}
+    .canvas{position:absolute;top:0;left:0;width:1360px;height:765px;transform-origin:0 0;transform:scale(var(--k,1))}
     @media (max-width: 860px){.canvas{position:absolute;inset:0;width:auto;height:auto;transform:none}}
     .slide{position:absolute;inset:0;display:grid;opacity:0;visibility:hidden;transform:translateX(2.5%);transition:opacity 320ms var(--ease),transform 320ms var(--ease);overflow:hidden;background:var(--navy)}
     .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
@@ -464,6 +464,19 @@
     .roi-fault figcaption{font:500 13px/1.35 'IBM Plex Sans',sans-serif;color:var(--sub,#BAC4D5)}
     @media (max-width: 860px){.roi-fault img{height:200px}}
     .roi-dash figcaption{font:500 13px/1.35 'IBM Plex Sans',sans-serif;color:var(--sub,#BAC4D5)}
+    /* INFRA-804: steps row (as in SensBELT, bigger), fill graph, loss/save colours */
+    .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .step{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline}
+    .step__num{font:600 24px/1 'IBM Plex Mono',monospace;color:var(--sky)}
+    .step__t{font:700 26px/1.15 'Chakra Petch',sans-serif;color:#fff}
+    .step__d{grid-column:2;font-size:20px;line-height:1.4;color:var(--text);margin-top:6px}
+    .rev-card__chart{display:block;width:100%;flex:1 1 0;min-height:0;object-fit:contain;background:#fff;border-radius:var(--r);margin-top:16px;padding:6px}
+    .roi-row--sub .label{padding-left:18px}
+    .roi-row--loss .label{color:#fff}
+    .roi-row--loss .value{color:#ff8a80}
+    .roi-row--loss{border-left:3px solid var(--danger);padding-left:14px !important;margin-left:-20px}
+    .roi-row--save .value{color:var(--sky)}
+    @media (max-width: 860px){.steps-row{grid-template-columns:1fr}.rev-card__chart{flex:none;height:200px}}
   </style>
 </head>
 <body>
@@ -542,7 +555,7 @@
         <figcaption data-i="t34">Material bridges to one side. The module under each leg sees the shift the moment it happens.</figcaption>
       </figure>
       <figure class="inst-fig">
-        <img loading="lazy" src="m740-installed.jpg" alt="Weighing module installed on a silo leg">
+        <img loading="lazy" style="object-position:50% 100%" src="m740-installed.jpg" alt="Weighing module installed on a silo leg">
         <figcaption data-i="t36">Your current silo. Our device. Working within 48 hours.</figcaption>
       </figure>
     </div></div>
@@ -553,7 +566,12 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t37">HOW IT WORKS</div><h2 data-i="t38">From sensor to your phone — in seconds</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/senssilo/" target="_blank" rel="noopener" title="SensSILO"><img src="ucs-mark-white.png" alt="UCS — SensSILO"></a></div></div>
     <div class="body paths">
       <div class="flow">
-        <div class="flow-node"><span class="flow-num">01</span><div class="flow-card flow-card--cells" style="grid-template-columns:repeat(2,1fr)"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"></div><span class="flow-lbl" data-i="t96">Weighing modules</span><span class="flow-model">4× M740</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">02</span><div class="flow-card"><img src="diagram-uwt6008.jpg" alt="UWT6008 digitalizer"></div><span class="flow-lbl" data-i="t97">Digitalizer</span><span class="flow-model">UWT6008</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">03</span><div class="flow-card"><img src="diagram-x2.jpg" alt="UCS-X2 gateway"></div><span class="flow-lbl" data-i="t98">Gateway</span><span class="flow-model">UCS-X2</span></div> <span class="flow-arrow flow-arrow--dashed"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">04</span><div class="flow-card"><img src="diagram-pc.jpg" alt="Dashboard on phone, tablet or PC"></div><span class="flow-lbl" data-i="t99">Mobile / PC</span><span class="flow-model">UCS Cloud</span></div>
+        <div class="flow-node"><span class="flow-num">01</span><div class="flow-card flow-card--cells" style="grid-template-columns:repeat(2,1fr)"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"><img src="diagram-weighmodule.jpg" alt="SensSILO weighing module"></div><span class="flow-lbl" data-i="t96">Weighing modules</span><span class="flow-model">4× M740</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">02</span><div class="flow-card"><img src="diagram-uwt6008.jpg" alt="UWT6008 digitalizer"></div><span class="flow-lbl" data-i="t97">Digitalizer</span><span class="flow-model">UWT6008</span></div> <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">03</span><div class="flow-card"><img src="diagram-x3.jpg" alt="UCS-X3 gateway"></div><span class="flow-lbl" data-i="t98">Gateway</span><span class="flow-model">UCS-X3</span></div> <span class="flow-arrow flow-arrow--dashed"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span> <div class="flow-node"><span class="flow-num">04</span><div class="flow-card"><img src="diagram-pc.jpg" alt="Dashboard on phone, tablet or PC"></div><span class="flow-lbl" data-i="t99">Mobile / PC</span><span class="flow-model">UCS Cloud</span></div>
+      </div>
+      <div class="steps-row">
+        <div class="step"><span class="step__num">01</span><span class="step__t" data-i="t200">Install</span><span class="step__d" data-i="t201">A weighing module under each silo leg — no civil works.</span></div>
+        <div class="step"><span class="step__num">02</span><span class="step__t" data-i="t202">Transmit</span><span class="step__d" data-i="t203">UCS-X3 sends the data over a secure wireless link.</span></div>
+        <div class="step"><span class="step__num">03</span><span class="step__t" data-i="t204">See</span><span class="step__d" data-i="t205">Weight per leg, fill level and alerts — on any device.</span></div>
       </div>
       <p class="slide-summary" data-i="t47">The entire system costs less than one emergency technician visit. And it never sleeps.</p>
     </div>
@@ -577,6 +595,7 @@
             <div><span class="rev-card__lbl" data-i="t102">Period</span><span class="rev-card__val" data-i="t104">March 2024</span></div>
             <div><span class="rev-card__lbl" data-i="t103">Max. silo capacity</span><span class="rev-card__val">53 t</span></div>
           </div>
+          <img class="rev-card__chart" loading="lazy" src="fill-graph.png" alt="Cumulative fill in tonnes, March 2024">
         </div>
         <figcaption data-i="t53">NIA = 9.21 cycles/month. Consumption patterns. EWMA anomaly detection.</figcaption>
       </figure>
@@ -588,7 +607,7 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t54">THE MATH</div><h2 data-i="t55">66 days to full payback</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/senssilo/" target="_blank" rel="noopener" title="SensSILO"><img src="ucs-mark-white.png" alt="UCS — SensSILO"></a></div></div>
     <div class="body"><div class="roi-grid">
       <div class="roi-assume">
-        <figure class="roi-dash"><img src="dashboard-mixin.jpg" alt="UCS Cloud dashboard of a customer silo"><figcaption data-i="t116">Live UCS Cloud dashboard from a customer silo: fill level, total weight, weight history</figcaption></figure>
+        <figure class="roi-fault"><img loading="lazy" src="broken-loadcell.jpg" alt="Silo load cell broken in two"><figcaption data-i="t117">Technical loss in practice: a silo load cell broken in two</figcaption></figure>
         <span class="roi-assume__tag" data-i="t106">ILLUSTRATIVE FIELD CASE</span>
         <p class="roi-assume__lead" data-i="t107">Based on verified site data. Your figures depend on your own silo size and material value.</p>
         <h3 data-i="t108">Assumptions</h3>
@@ -599,12 +618,11 @@
         </dl>
       </div>
       <div class="roi-table">
-        <figure class="roi-fault"><img loading="lazy" src="broken-loadcell.jpg" alt="Silo load cell broken in two"><figcaption data-i="t117">Technical loss in practice: a silo load cell broken in two</figcaption></figure>
-        <div class="roi-row"><span class="label" data-i="t57">Risk without SensSILO</span><span class="value" data-money="257480">€257,480</span></div>
-        <div class="roi-row"><span class="label" data-i="t58">Non-technical losses (overfill, cleanup, fines)</span><span class="value" data-money="62480">€62,480</span></div>
-        <div class="roi-row"><span class="label" data-i="t59">Technical losses (structural failure)</span><span class="value" data-money="195000">€195,000</span></div>
+        <div class="roi-row roi-row--loss"><span class="label" data-i="t57">Risk without SensSILO</span><span class="value" data-money="257480">€257,480</span></div>
+        <div class="roi-row roi-row--sub roi-row--loss"><span class="label" data-i="t58">Non-technical losses (overfill, cleanup, fines)</span><span class="value" data-money="62480">€62,480</span></div>
+        <div class="roi-row roi-row--sub roi-row--loss"><span class="label" data-i="t59">Technical losses (structural failure)</span><span class="value" data-money="195000">€195,000</span></div>
         <div class="roi-row"><span class="label" data-i="t60">UCS investment (one-time)</span><span class="value" data-money="11528">€11,528</span></div>
-        <div class="roi-row"><span class="label" data-i="t61">Verified annual savings</span><span class="value" data-money="225484">€225,484</span></div>
+        <div class="roi-row roi-row--save"><span class="label" data-i="t61">Verified annual savings</span><span class="value" data-money="225484">€225,484</span></div>
         <div class="roi-row highlight highlight--first"><span class="label" data-i="t62">Payback period</span><span class="value" data-i="t63">66 days</span></div>
         <div class="roi-row highlight"><span class="label" data-i="t64">Year 1 ROI</span><span class="value">856%</span></div>
       </div>
@@ -618,7 +636,6 @@
       <div class="next-main">
         <div class="cta-banner cta-banner--pilot">
           <span class="pilot-tag" data-i="t76">30-DAY FREE PILOT</span>
-          <h2 data-i="t67">Test SensSILO risk free on one of your silos</h2>
           <p data-i="t68">We lend you the system for a month at no cost. If it doesn’t catch something you missed — walk away.</p>
         </div>
         <div class="reasons">
@@ -696,6 +713,12 @@
   // === TRANSLATIONS ===
   var T = {
   "en": {
+    "t200": "Install",
+    "t201": "A weighing module under each silo leg — no civil works.",
+    "t202": "Transmit",
+    "t203": "UCS-X3 sends the data over a secure wireless link.",
+    "t204": "See",
+    "t205": "Weight per leg, fill level and alerts — on any device.",
     "t1": "Your Digital Wallet for Stored Material",
     "t2": "Every tonne inside your silo is money. Do you know your balance?",
     "t3": "PATENTED TECHNOLOGY \u00b7 EP 4 524 526",
@@ -809,6 +832,12 @@
     "t117": "Technical loss in practice: a silo load cell broken in two"
   },
   "es": {
+    "t200": "Instalar",
+    "t201": "Un módulo de pesaje bajo cada pata del silo, sin obra civil.",
+    "t202": "Transmitir",
+    "t203": "UCS-X3 envía los datos por un enlace inalámbrico seguro.",
+    "t204": "Ver",
+    "t205": "Peso por pata, nivel de llenado y alertas, en cualquier dispositivo.",
     "t1": "Su Billetera Digital para Material Almacenado",
     "t2": "Cada tonelada dentro de su silo es dinero. \u00bfConoce su saldo?",
     "t3": "TECNOLOG\u00cdA PATENTADA \u00b7 EP 4 524 526",
@@ -922,6 +951,12 @@
     "t117": "P\u00e9rdida t\u00e9cnica en la pr\u00e1ctica: una c\u00e9lula de carga de silo partida en dos"
   },
   "cs": {
+    "t200": "Instalovat",
+    "t201": "Vážicí modul pod každou nohu sila — bez stavebních prací.",
+    "t202": "Přenášet",
+    "t203": "UCS-X3 posílá data zabezpečeným bezdrátovým spojením.",
+    "t204": "Vidět",
+    "t205": "Hmotnost na každé noze, naplnění a upozornění — na jakémkoli zařízení.",
     "t1": "Va\u0161e digit\u00e1ln\u00ed pen\u011b\u017eenka pro skladovan\u00fd materi\u00e1l",
     "t2": "Ka\u017ed\u00e1 tuna ve va\u0161em silu jsou pen\u00edze. Zn\u00e1te sv\u016fj z\u016fstatek?",
     "t3": "PATENTOVAN\u00c1 TECHNOLOGIE \u00b7 EP 4 524 526",
@@ -1035,6 +1070,12 @@
     "t117": "Technick\u00e1 ztr\u00e1ta v praxi: sn\u00edma\u010d zat\u00ed\u017een\u00ed sila zlomen\u00fd vedv\u00ed"
   },
   "sk": {
+    "t200": "Inštalovať",
+    "t201": "Vážiaci modul pod každú nohu sila — bez stavebných prác.",
+    "t202": "Prenášať",
+    "t203": "UCS-X3 posiela dáta zabezpečeným bezdrôtovým spojením.",
+    "t204": "Vidieť",
+    "t205": "Hmotnosť na každej nohe, naplnenie a upozornenia — na akomkoľvek zariadení.",
     "t1": "Va\u0161a digit\u00e1lna pe\u0148a\u017eenka pre skladovan\u00fd materi\u00e1l",
     "t2": "Ka\u017ed\u00e1 tona vo va\u0161om sile s\u00fa peniaze. Pozn\u00e1te svoj zostatok?",
     "t3": "PATENTOVAN\u00c1 TECHNOL\u00d3GIA \u00b7 EP 4 524 526",
@@ -1148,6 +1189,12 @@
     "t117": "Technick\u00e1 strata v praxi: sn\u00edma\u010d za\u0165a\u017eenia sila zlomen\u00fd na dve \u010dasti"
   },
   "pl": {
+    "t200": "Zamontuj",
+    "t201": "Moduł ważący pod każdą nogą silosu — bez prac budowlanych.",
+    "t202": "Przesyłaj",
+    "t203": "UCS-X3 wysyła dane bezpiecznym łączem bezprzewodowym.",
+    "t204": "Zobacz",
+    "t205": "Masa na każdej nodze, poziom napełnienia i alarmy — na dowolnym urządzeniu.",
     "t1": "Tw\u00f3j cyfrowy portfel na sk\u0142adowany materia\u0142",
     "t2": "Ka\u017cda tona w Twoim silosie to pieni\u0105dze. Znasz sw\u00f3j stan konta?",
     "t3": "OPATENTOWANA TECHNOLOGIA \u00b7 EP 4 524 526",
@@ -1261,6 +1308,12 @@
     "t117": "Strata techniczna w praktyce: czujnik tensometryczny silosu z\u0142amany na p\u00f3\u0142"
   },
   "sr": {
+    "t200": "Instalirati",
+    "t201": "Merni modul ispod svake noge silosa — bez građevinskih radova.",
+    "t202": "Prenositi",
+    "t203": "UCS-X3 šalje podatke preko bezbedne bežične veze.",
+    "t204": "Videti",
+    "t205": "Težina po nozi, nivo punjenja i upozorenja — na bilo kom uređaju.",
     "t1": "Va\u0161 digitalni nov\u010danik za skladi\u0161teni materijal",
     "t2": "Svaka tona unutar va\u0161eg silosa je novac. Znate li va\u0161 saldo?",
     "t3": "PATENTIRANA TEHNOLOGIJA \u00b7 EP 4 524 526",
@@ -1374,6 +1427,12 @@
     "t117": "Tehni\u010dki gubitak u praksi: merna \u0107elija silosa prelomljena na dva dela"
   },
   "ro": {
+    "t200": "Instalare",
+    "t201": "Un modul de cântărire sub fiecare picior al silozului — fără lucrări de construcții.",
+    "t202": "Transmisie",
+    "t203": "UCS-X3 trimite datele printr-o conexiune wireless securizată.",
+    "t204": "Vizualizare",
+    "t205": "Greutatea pe fiecare picior, nivelul de umplere și alertele — pe orice dispozitiv.",
     "t1": "Portofelul digital pentru materialul depozitat",
     "t2": "Fiecare ton\u0103 din silozul dumneavoastr\u0103 \u00eenseamn\u0103 bani. Cunoa\u0219te\u021bi soldul?",
     "t3": "TEHNOLOGIE BREVETAT\u0102 \u00b7 EP 4 524 526",
@@ -1487,6 +1546,12 @@
     "t117": "Pierdere tehnic\u0103 \u00een practic\u0103: o celul\u0103 de sarcin\u0103 a silozului rupt\u0103 \u00een dou\u0103"
   },
   "bg": {
+    "t200": "Монтаж",
+    "t201": "Тегловен модул под всеки крак на силоза — без строителни работи.",
+    "t202": "Предаване",
+    "t203": "UCS-X3 изпраща данните по защитена безжична връзка.",
+    "t204": "Преглед",
+    "t205": "Тегло на всеки крак, ниво на пълнене и известия — на всяко устройство.",
     "t1": "\u0412\u0430\u0448\u0438\u044f\u0442 \u0446\u0438\u0444\u0440\u043e\u0432 \u043f\u043e\u0440\u0442\u0444\u0435\u0439\u043b \u0437\u0430 \u0441\u044a\u0445\u0440\u0430\u043d\u044f\u0432\u0430\u043d \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b",
     "t2": "\u0412\u0441\u0435\u043a\u0438 \u0442\u043e\u043d \u0432 \u0441\u0438\u043b\u043e\u0437\u0430 \u0432\u0438 \u0441\u0430 \u043f\u0430\u0440\u0438. \u0417\u043d\u0430\u0435\u0442\u0435 \u043b\u0438 \u0431\u0430\u043b\u0430\u043d\u0441\u0430 \u0441\u0438?",
     "t3": "\u041f\u0410\u0422\u0415\u041d\u0422\u041e\u0412\u0410\u041d\u0410 \u0422\u0415\u0425\u041d\u041e\u041b\u041e\u0413\u0418\u042f \u00b7 EP 4 524 526",
@@ -1525,7 +1590,7 @@
     "t36": "\u0412\u0430\u0448\u0438\u044f\u0442 \u043d\u0430\u0441\u0442\u043e\u044f\u0449 \u0441\u0438\u043b\u043e\u0437. \u041d\u0430\u0448\u0435\u0442\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e. \u0420\u0430\u0431\u043e\u0442\u0438 \u0437\u0430 48 \u0447\u0430\u0441\u0430.",
     "t37": "\u041a\u0410\u041a \u0420\u0410\u0411\u041e\u0422\u0418",
     "t38": "\u041e\u0442 \u0441\u0435\u043d\u0437\u043e\u0440\u0430 \u0434\u043e \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430 \u0432\u0438 \u2014 \u0437\u0430 \u0441\u0435\u043a\u0443\u043d\u0434\u0438",
-    "t39": "4\u00d7 \u0442\u0435\u0437\u043e\u0434\u0430\u0442\u0447\u0438\u0446\u0438",
+    "t39": "4\u00d7 \u0442\u0435\u043d\u0437\u043e\u0434\u0430\u0442\u0447\u0438\u0446\u0438",
     "t40": "\u041f\u043e\u0434 \u0432\u0441\u0435\u043a\u0438 \u043a\u0440\u0430\u043a \u043d\u0430 \u0441\u0438\u043b\u043e\u0437\u0430",
     "t41": "\u0414\u0438\u0433\u0438\u0442\u0430\u043b\u0438\u0437\u0430\u0442\u043e\u0440 UWT6008",
     "t42": "\u041a\u043e\u043d\u0432\u0435\u0440\u0442\u0438\u0440\u0430 \u0430\u043d\u0430\u043b\u043e\u0433\u043e\u0432\u0438 \u0441\u0438\u0433\u043d\u0430\u043b\u0438",
@@ -1591,7 +1656,7 @@
     "t107": "\u041d\u0430 \u0431\u0430\u0437\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0438 \u0434\u0430\u043d\u043d\u0438 \u043e\u0442 \u043e\u0431\u0435\u043a\u0442\u0430. \u0412\u0430\u0448\u0438\u0442\u0435 \u0447\u0438\u0441\u043b\u0430 \u0437\u0430\u0432\u0438\u0441\u044f\u0442 \u043e\u0442 \u0440\u0430\u0437\u043c\u0435\u0440\u0430 \u043d\u0430 \u0441\u0438\u043b\u043e\u0437\u0430 \u0438 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442\u0442\u0430 \u043d\u0430 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u0430.",
     "t108": "\u0414\u043e\u043f\u0443\u0441\u043a\u0430\u043d\u0438\u044f",
     "t109": "\u0418\u043d\u0441\u0442\u0430\u043b\u0430\u0446\u0438\u044f",
-    "t110": "4 \u0441\u0438\u043b\u043e\u0437\u0430 \u00b7 \u043f\u043e 4 \u0442\u0435\u0437\u043e\u0434\u0430\u0442\u0447\u0438\u043a\u0430",
+    "t110": "4 \u0441\u0438\u043b\u043e\u0437\u0430 \u00b7 \u043f\u043e 4 \u0442\u0435\u043d\u0437\u043e\u0434\u0430\u0442\u0447\u0438\u043a\u0430",
     "t111": "\u041d\u0430\u0431\u043b\u044e\u0434\u0430\u0432\u0430\u043d \u0442\u043e\u0432\u0430\u0440",
     "t112": "42 410 kg",
     "t113": "\u0411\u0430\u0437\u0430 \u043d\u0430 \u0440\u0438\u0441\u043a\u0430",
