@@ -139,6 +139,9 @@
     .flow-card--app img{width:100%;height:100%;min-height:0}
     /* ---- Slides 5 + 6: icon / name / caption tiles instead of bullet lists ---- */
     .metrics{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:18px;align-content:center;height:100%}
+    .belt-photo{flex:1 1 0;min-height:140px}
+    .belt-photo + .metrics{height:auto}
+    @media (max-width: 860px){.belt-photo{flex:none;min-height:0}.belt-photo img{flex:none;height:180px}}
     .metric{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
     .ico{width:34px;height:34px;flex:none;fill:none;stroke:var(--sky);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .metric__head{display:flex;align-items:baseline;gap:10px}
@@ -364,7 +367,7 @@
         <div class="case-step case-step--ok"><span class="case-step__lbl" data-i="t32">FIX</span><p data-i="t33">No load for 5 minutes → shutdown signal to the VFD. With UCS: almost zero loss.</p><span class="case-step__fig case-step__fig--ok" data-i="t34">≈ 0 h</span></div>
       </div>
       <div class="case-media">
-        <figure class="case-fig"><img loading="lazy" src="belt-detail.jpg" alt="Conveyor belt running with no material on it"><figcaption data-i="t35">The problem: a belt running with nothing on it</figcaption></figure>
+        <figure class="case-fig"><img loading="lazy" src="belt-empty-site.jpg" alt="Conveyor belt running with no material on it"><figcaption data-i="t35">The problem: a belt running with nothing on it</figcaption></figure>
         <figure class="case-fig case-fig--device"><img loading="lazy" src="diagram-x3.jpg" alt="UCS-X3 edge gateway"><figcaption data-i="t36">The fix: one UCS-X3 on the existing indicator</figcaption></figure>
       </div>
     </div></div>
@@ -376,9 +379,9 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t37">INSTALLATION</div><h2 data-i="t38">Plugs into your existing belt scale</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/industries/beltscale/" target="_blank" rel="noopener" title="SensBELT"><img src="ucs-mark-white.png" alt="UCS — SensBELT"></a></div></div>
     <div class="body install">
       <div class="flow">
-        <div class="flow-node"><div class="flow-card flow-card--cells"><img src="diagram-loadcell.jpg" alt=""><img src="diagram-loadcell.jpg" alt=""></div><span class="flow-lbl" data-i="t39">Belt-scale load cells</span><span class="flow-model">&nbsp;</span></div>
+        <div class="flow-node"><div class="flow-card"><img src="diagram-weighframe.jpg" alt="Belt-scale weigh frame with load cells"></div><span class="flow-lbl" data-i="t39">Belt-scale load cells</span><span class="flow-model">&nbsp;</span></div>
         <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
-        <div class="flow-node"><div class="flow-card"><img src="diagram-indicator.jpg" alt="Belt-scale indicator"></div><span class="flow-lbl" data-i="t40">Indicator</span><span class="flow-model">RS-232 / RS-485</span></div>
+        <div class="flow-node"><div class="flow-card"><img src="diagram-indicator-mc755.jpg" alt="Pavone MC755 belt-scale indicator"></div><span class="flow-lbl" data-i="t40">Indicator</span><span class="flow-model">RS-232 / RS-485</span></div>
         <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="flow-node"><div class="flow-card"><img src="diagram-x3.jpg" alt="UCS-X3 edge gateway"></div><span class="flow-lbl" data-i="t41">Edge gateway</span><span class="flow-model">UCS-X3</span></div>
         <span class="flow-arrow flow-arrow--dashed"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
@@ -398,6 +401,8 @@
   <section class="slide">
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t50">YOUR BELT, TRANSPARENT</div><h2 data-i="t51">See every tonne, every minute</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/industries/beltscale/" target="_blank" rel="noopener" title="SensBELT"><img src="ucs-mark-white.png" alt="UCS — SensBELT"></a></div></div>
     <div class="body"><div class="case-grid" style="grid-template-columns:56fr 44fr">
+      <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+      <figure class="case-fig belt-photo"><img loading="lazy" src="belt-flow.jpg" alt="Belt conveyor carrying aggregate"></figure>
       <div class="metrics">
         <div class="metric">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l5-4"/><circle cx="12" cy="15" r="1.4"/></svg>
@@ -419,6 +424,7 @@
           <span class="metric__head"><span class="metric__name" data-i="t58">Empty-belt events</span><span class="metric__unit">h</span></span>
           <span class="metric__txt" data-i="t59">Every idle run logged with its duration</span>
         </div>
+      </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:0">
         <div class="alert-panel">

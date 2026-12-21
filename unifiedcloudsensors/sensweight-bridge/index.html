@@ -202,6 +202,7 @@
     .rev-card__ok{margin-top:6px;padding:10px 12px;border:1px solid var(--ok);border-radius:var(--r);font:600 13px/1.2 'IBM Plex Mono',monospace;color:#fff}
     .rev-fig figcaption,.dash-grid--two .dash-card .cap{font:500 15px/1.35 'IBM Plex Sans',sans-serif;color:#fff;margin-top:10px;text-align:left}
     .rev-photo{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:50% 62%;border-radius:var(--r);border:1px solid var(--line)}
+    .rev-photo.rev-photo--dash{object-fit:contain;object-position:50% 50%;background:#fff}
     @media (max-width: 860px){.rev-card__amount{font-size:40px}.rev-photo{flex:none;height:240px}}
     /* Slide 6 */
     .fraud-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:var(--r);padding:16px 18px}
@@ -215,6 +216,7 @@
     .fraud-grid .c1{grid-column:1}.fraud-grid .c2{grid-column:2}.fraud-grid .c3{grid-column:3}
     .fraud-prob{grid-row:1;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--danger);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
     .fraud-prob h3{font-size:21px}
+    .fraud-photo{width:100%;height:120px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
     .fraud-prob p{font-size:16px;line-height:1.45}
     .fraud-arrow{grid-row:2;justify-self:center}
     .fraud-sol{grid-row:3;background:rgba(126,211,240,.08);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
@@ -454,7 +456,7 @@
         <figure class="case-fig"><img loading="lazy" src="site-weighbridge.jpg" alt="Truck standing on a UCS weighbridge"><figcaption data-i="t89">A real UCS weighbridge installation</figcaption></figure>
         <figure class="case-fig">
           <div class="case-fig__frame">
-            <img loading="lazy" src="site-loadcell.jpg" alt="Load cell in its mount under a weighbridge deck">
+            <img loading="lazy" src="fault-loadcell.jpg" alt="Corroded load cell in its mount under a weighbridge deck">
             <div class="lc-badge"><span class="lc-badge__tag" data-i="t91">LOAD CELL ALERT</span><span class="lc-badge__val">LC8 · <span data-i="t26">44.6%</span></span></div>
           </div>
           <figcaption data-i="t90">The failure: LC8 flagged by SensWEIGHT® Bridge</figcaption>
@@ -469,17 +471,8 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t39">YOUR REVENUE DASHBOARD</div><h2 data-i="t40">Your scale is a cash register. Here's the receipt.</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/sensweight/" target="_blank" rel="noopener" title="SensWEIGHT® Bridge"><img src="ucs-mark-white.png" alt="UCS — SensWEIGHT® Bridge"></a></div></div>
     <div class="body"><div class="dash-grid dash-grid--two">
       <figure class="rev-fig">
-        <div class="rev-card">
-          <span class="rev-card__tag" data-i="t42">REVENUE SUMMARY</span>
-          <span class="rev-card__amount" data-fit data-i="t102">≈ €42,400</span>
-          <span class="rev-card__meta" data-i="t43">6 active days · €20/tonne base price</span>
-          <div class="rev-card__stats">
-            <div><span class="rev-card__lbl" data-i="t44">Transactions</span><span class="rev-card__val">72</span></div>
-            <div><span class="rev-card__lbl" data-i="t45">Avg per truck</span><span class="rev-card__val">29.46 t</span></div>
-          </div>
-          <span class="rev-card__ok" data-i="t46">CONSISTENCY SCORE: 100% — SYSTEM FULLY OPERATIONAL</span>
-        </div>
-        <figcaption data-i="t103">Live dashboard: every weighing becomes a traceable revenue event.</figcaption>
+        <img class="rev-photo rev-photo--dash" loading="lazy" src="dashboard-drift.png" alt="SensWEIGHT dashboard: zero level and drift of every load cell">
+        <figcaption data-i="t103">Live dashboard: zero level and drift of every load cell, with a risk forecast.</figcaption>
       </figure>
       <figure class="rev-fig"><img class="rev-photo" loading="lazy" src="showroom-x3.jpg" alt="Platform scale with a SMART weighing indicator, a CCTV camera and a UCS-X3 gateway" style="object-position:50% 50%"><figcaption data-i="t48">SMART indicator + camera + UCS-X3 gateway — every weighing goes straight to the dashboard</figcaption></figure>
     </div></div>
@@ -491,13 +484,13 @@
     <div class="header"><div class="title-wrap"><div class="eyebrow" data-i="t49">FRAUD & POSITIONING</div><h2 data-i="t50">Catch what a camera can't</h2></div><div class="brand"><a class="brand-link" href="https://sensweight.com/sensweight/" target="_blank" rel="noopener" title="SensWEIGHT® Bridge"><img src="ucs-mark-white.png" alt="UCS — SensWEIGHT® Bridge"></a></div></div>
     <div class="body fraud">
       <div class="fraud-grid">
-        <div class="fraud-prob c1"><span class="fraud-tag" data-i="t104">PROBLEM</span><h3 data-i="t51">01 Partial positioning</h3><p data-i="t52">Rear axle left off the scale: 1–3 t underweighed per pass.</p></div>
+        <div class="fraud-prob c1"><img class="fraud-photo" loading="lazy" src="fraud-positioning.jpg" alt="Weighbridge deck"><span class="fraud-tag" data-i="t104">PROBLEM</span><h3 data-i="t51">01 Partial positioning</h3><p data-i="t52">Rear axle left off the scale: 1–3 t underweighed per pass.</p></div>
         <span class="fraud-arrow c1"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="fraud-sol c1"><span class="fraud-tag fraud-tag--ok" data-i="t105">SOLUTION</span><p data-i="t58">Per-cell load pattern reveals positioning anomalies</p></div>
-        <div class="fraud-prob c2"><span class="fraud-tag" data-i="t104">PROBLEM</span><h3 data-i="t53">02 Software manipulation</h3><p data-i="t54">Tampered calibration: right on test weights, wrong under real loads.</p></div>
+        <div class="fraud-prob c2"><img class="fraud-photo" loading="lazy" src="fraud-indicator.jpg" alt="Weighing indicator"><span class="fraud-tag" data-i="t104">PROBLEM</span><h3 data-i="t53">02 Software manipulation</h3><p data-i="t54">Tampered calibration: right on test weights, wrong under real loads.</p></div>
         <span class="fraud-arrow c2"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="fraud-sol c2"><span class="fraud-tag fraud-tag--ok" data-i="t105">SOLUTION</span><p data-i="t59">Immutable audit trails prevent data tampering</p></div>
-        <div class="fraud-prob c3"><span class="fraud-tag" data-i="t104">PROBLEM</span><h3 data-i="t55">03 Repeat weighing fraud</h3><p data-i="t56">Same truck weighed twice under different IDs.</p></div>
+        <div class="fraud-prob c3"><img class="fraud-photo" loading="lazy" src="fraud-camera.jpg" alt="Camera at a weighbridge"><span class="fraud-tag" data-i="t104">PROBLEM</span><h3 data-i="t55">03 Repeat weighing fraud</h3><p data-i="t56">Same truck weighed twice under different IDs.</p></div>
         <span class="fraud-arrow c3"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="fraud-sol c3"><span class="fraud-tag fraud-tag--ok" data-i="t105">SOLUTION</span><p data-i="t60">Transaction correlation flags repeat patterns</p></div>
       </div>
@@ -519,7 +512,7 @@
         <span class="flow-arrow only-a"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="flow-node only-a"><div class="flow-card"><img src="diagram-digitizer.jpg" alt="CLM8 digitizer"></div><span class="flow-lbl" data-i="t95">Digitizer</span><span class="flow-model">CLM8</span></div>
         <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
-        <div class="flow-node"><div class="flow-card"><img src="diagram-matrix.jpg" alt="MATRIX II indicator"></div><span class="flow-lbl" data-i="t96">Indicator</span><span class="flow-model">MATRIX II</span></div>
+        <div class="flow-node"><div class="flow-card"><img src="diagram-wdesk.jpg" alt="W-DESK-L indicator"></div><span class="flow-lbl" data-i="t96">Indicator</span><span class="flow-model">W-DESK-L</span></div>
         <span class="flow-arrow"><svg class="arr" viewBox="0 0 56 28" aria-hidden="true"><path class="arr__line" d="M3 14h40"/><path d="M33 4l12 10-12 10"/></svg></span>
         <div class="flow-node"><div class="flow-card"><img src="diagram-x3.jpg" alt="UCS-X3 gateway"></div><span class="flow-lbl" data-i="t97">Gateway</span><span class="flow-model">UCS-X3</span></div>
 
@@ -611,6 +604,7 @@ bg:{"t1": "Кантарът ви е вашата каса. Изтича ли п�
 };
 /* INFRA-804: shorter fraud descriptions (slide 5) */
 T.en.t52="Rear axle left off the scale: 1–3 t underweighed per pass."; T.en.t54="Tampered calibration: right on test weights, wrong under real loads."; T.en.t56="Same truck weighed twice under different IDs."; T.cs.t52="Zadní náprava mimo váhu: o 1–3 t méně na průjezd."; T.cs.t54="Upravená kalibrace: test sedí, reálná zátěž ne."; T.cs.t56="Stejný kamion zvážen dvakrát pod jiným ID."; T.sk.t52="Zadná náprava mimo váhy: o 1–3 t menej na prejazd."; T.sk.t54="Upravená kalibrácia: test sedí, reálna záťaž nie."; T.sk.t56="Ten istý kamión zvážený dvakrát pod iným ID."; T.pl.t52="Tylna oś poza wagą: 1–3 t mniej na przejazd."; T.pl.t54="Zmieniona kalibracja: test się zgadza, realne obciążenie nie."; T.pl.t56="Ta sama ciężarówka ważona dwa razy pod innym ID."; T.sr.t52="Zadnja osovina van vage: 1–3 t manje po prolazu."; T.sr.t54="Izmenjena kalibracija: test je tačan, realni teret nije."; T.sr.t56="Isti kamion meren dvaput pod drugim ID-jem."; T.es.t52="Eje trasero fuera de la báscula: 1–3 t menos por pasada."; T.es.t54="Calibración manipulada: correcta con pesas de prueba, falsa con carga real."; T.es.t56="El mismo camión pesado dos veces con otro ID."; T.ro.t52="Axa spate în afara cântarului: 1–3 t mai puțin la fiecare trecere."; T.ro.t54="Calibrare modificată: corectă la greutăți de test, greșită la sarcină reală."; T.ro.t56="Același camion cântărit de două ori cu alt ID."; T.bg.t52="Задната ос извън кантара: с 1–3 т по-малко на преминаване."; T.bg.t54="Манипулирана калибровка: вярна при тестови тежести, грешна при реален товар."; T.bg.t56="Един и същ камион претеглен два пъти с различен ID.";
+T.en.t103="Live dashboard: zero level and drift of every load cell, with a risk forecast."; T.cs.t103="Živý dashboard: nulová úroveň a drift každého snímače s předpovědí rizika."; T.sk.t103="Živý dashboard: nulová úroveň a drift každého snímača s predpoveďou rizika."; T.pl.t103="Panel na żywo: poziom zera i dryf każdego czujnika z prognozą ryzyka."; T.sr.t103="Dashboard uživo: nulti nivo i drift svake merne ćelije, sa prognozom rizika."; T.es.t103="Panel en vivo: nivel de cero y deriva de cada celda de carga, con previsión de riesgo."; T.ro.t103="Tablou live: nivelul de zero și deriva fiecărei celule de sarcină, cu prognoză de risc."; T.bg.t103="Табло на живо: нулево ниво и дрейф на всеки тензодатчик, с прогноза за риска.";
 document.querySelectorAll('.paths').forEach(function(box){box.querySelectorAll('[data-path-btn]').forEach(function(btn){btn.addEventListener('click',function(){var v=this.getAttribute('data-path-btn');box.setAttribute('data-path',v);box.querySelectorAll('[data-path-btn]').forEach(function(b){var on=b===btn;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false')})})})});
 /* ===== CURRENCY PER LANGUAGE — edit exchange rates here (1 EUR = x) ===== */
 var FX={EUR:1,CZK:25,RSD:117.2,PLN:4.25,RON:5.1};
