@@ -23,7 +23,7 @@ A login area for UCS customers and dealers at **`portal.unifiedcloudsensors.com`
 
 Decided 2026-12-24: Nikola, Marek and sales choose each customer's level (D1-D4) themselves and can change it at any time. The level must be in Raynet, and the portal only reads it. No general rule has to be agreed first, so INFRA-817 no longer blocks the portal.
 
-Needed in Raynet: one field on the client card, "Price level", as a fixed choice of D1 / D2 / D3 / D4. Our notes mention no such field today; check Raynet before creating one.
+The field exists in Raynet since 2026-12-24: "Cenová úroveň" on the client card, panel "Zákaznický portál", choice of D1 / D2 / D3 / D4. API name: `Cenova_uro_16e7c` (in `customFields` of a company). It is empty for all clients until someone fills it in. Raynet price lists: id 3 = END, 4 = D1, 5 = D2, 6 = D3, 7 = D4 (EUR).
 
 - A changed level shows in the portal within minutes, with no work on our side.
 - Empty level: no prices, only "Ask for a price list" (as in the mock).
