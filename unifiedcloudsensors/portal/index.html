@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UCS Customer Portal (mock)</title>
+<!-- Clickable mock for review (see PORTAL_PLAN.md). Everything on it is sample
+     data, nothing is sent or stored. Not staged by the deploy workflow.
+     Real prices and documents must never be written into this file: in the
+     real portal they come from the API, after login. -->
+<link rel="icon" href="../favicon-32.png" type="image/png">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  :root {
+    --navy: #1D2C49; --deep: #12192B; --blue: #476DB8; --sky: #7ED3F0;
+    --text: #DCE5F4; --sub: #BAC4D5; --line: rgba(220,229,244,.16);
+    --ease: 200ms cubic-bezier(.2,0,0,1);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--navy); color: var(--text); font: 400 16px/1.6 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Chakra Petch', system-ui, sans-serif; color: #fff; margin: 0; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: 40px; font-weight: 700; letter-spacing: -.01em; }
+  h2 { font-size: 22px; font-weight: 600; }
+  p { margin: 0; }
+  a { color: var(--sky); }
+  button, input, textarea, select { font: inherit; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--sub); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border: 1px solid var(--blue); border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; transition: background var(--ease), color var(--ease), border-color var(--ease); }
+  .btn:hover { background: var(--sky); border-color: var(--sky); color: var(--navy); }
+  .btn.ghost { background: transparent; border-color: rgba(220,229,244,.35); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--sky); color: var(--sky); }
+  .btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
+
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .field { margin-bottom: 20px; }
+  input, textarea { width: 100%; padding: 12px 14px; border-radius: 6px; border: 1px solid rgba(220,229,244,.3); background: var(--deep); color: #fff; }
+  textarea { resize: vertical; min-height: 150px; }
+  input::placeholder, textarea::placeholder { color: #93A0B8; }
+
+  /* Reviewer strip: part of the mock, not of the portal */
+  .mockbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 24px; background: #F7F7F6; color: #2F2F2E; font-size: 14px; }
+  .mockbar label { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; font-weight: 400; }
+  .mockbar select { min-height: 36px; padding: 0 8px; border: 1px solid #6F6F6E; border-radius: 6px; background: #fff; color: #2F2F2E; }
+
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; color: #fff; }
+  .brand img { height: 24px; display: block; }
+
+  .login { min-height: calc(100vh - 38px); display: grid; grid-template-columns: 1.2fr 1fr; }
+  .login-photo { position: relative; background: url('../sensweight.jpg') center/cover; }
+  .login-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,25,43,.15) 30%, rgba(18,25,43,.88) 100%); }
+  .login-photo div { position: absolute; z-index: 1; left: 56px; right: 56px; bottom: 56px; max-width: 520px; }
+  .login-photo p { margin-top: 16px; font-size: 17px; }
+  .login-form { display: flex; flex-direction: column; justify-content: center; padding: 48px 56px; }
+  .login-form form { width: 100%; max-width: 380px; margin-top: 40px; }
+  .login-form h2 { font-size: 28px; margin-bottom: 24px; }
+  .login-form .btn { width: 100%; }
+  .hint { margin-top: 20px; font-size: 14px; color: var(--sub); }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; background: var(--deep); border-bottom: 1px solid var(--line); }
+  .who { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 124px); }
+  .menu { padding: 32px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .menu a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 15px; transition: background var(--ease); }
+  .menu a:hover { background: rgba(220,229,244,.07); }
+  .menu a[aria-current] { background: rgba(126,211,240,.13); color: #fff; font-weight: 600; }
+  main { padding: 48px 56px 80px; max-width: 1160px; width: 100%; }
+  main:focus { outline: none; }
+  .lead { margin: 12px 0 36px; max-width: 62ch; color: var(--sub); }
+
+  .decks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .deck { display: block; color: var(--text); text-decoration: none; }
+  .deck img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; transition: opacity var(--ease); }
+  .deck:hover img { opacity: .8; }
+  .deck h2 { margin: 16px 0 4px; }
+  .deck p { font-size: 15px; color: var(--sub); }
+  .deck span { display: inline-block; margin-top: 10px; color: var(--sky); font-weight: 600; font-size: 15px; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tabs button { min-height: 42px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+  .tabs button[aria-pressed=true] { background: var(--text); color: var(--navy); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 14px; font-weight: 600; color: var(--sub); padding: 10px 16px 10px 0; border-bottom: 1px solid rgba(220,229,244,.35); white-space: nowrap; }
+  td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td:last-child, th:last-child { padding-right: 0; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .num + td:not(.num), .num + th:not(.num) { padding-left: 32px; }
+  .yours { color: #fff; font-weight: 600; font-size: 18px; }
+  td b { color: #fff; font-weight: 600; }
+  .linkbtn { background: none; border: 0; padding: 8px 0; color: var(--sky); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+
+  .panel { background: var(--deep); border-radius: 6px; padding: 28px 32px; }
+  .quote { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .quote p { color: var(--sub); max-width: 56ch; margin-top: 6px; }
+  .quote .btn { flex: none; }
+  .narrow { max-width: 640px; }
+  .mail { margin: 24px 0; border-top: 1px solid var(--line); padding-top: 20px; }
+  .mail dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 0 0 16px; }
+  .mail dt { color: var(--sub); } .mail dd { margin: 0; overflow-wrap: anywhere; }
+  .mail pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 14px 22px; border-radius: 6px; background: #F7F7F6; color: #2F2F2E; font-size: 15px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 30px; }
+    .mockbar { padding: 8px 20px; } .mockbar label { margin-left: 0; }
+    .login { grid-template-columns: 1fr; min-height: 0; }
+    .login-photo { min-height: 240px; } .login-photo div { left: 20px; right: 20px; bottom: 24px; }
+    .login-form { padding: 32px 20px 56px; }
+    .topbar { padding: 14px 20px; } .who span { display: none; }
+    .shell { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .menu { flex-direction: row; flex-wrap: wrap; padding: 12px 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .menu a { padding: 0 12px; }
+    main { padding: 32px 20px 64px; }
+    .decks { grid-template-columns: 1fr; }
+    .quote { flex-direction: column; align-items: flex-start; }
+    .panel { padding: 24px 20px; }
+    /* Tables become stacked rows, so prices are never off screen */
+    table, tbody, tr, td { display: block; } thead { display: none; }
+    tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border: 0; text-align: right; }
+    td::before { content: attr(data-l); color: var(--sub); font-size: 14px; text-align: left; }
+    .num + td:not(.num) { padding-left: 0; }
+    td:empty { display: none; }
+    td { align-items: center; }
+    td:first-child { text-align: left; } td:first-child::before { content: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="mockbar">
+  <span><strong>Mock for review.</strong> Sample data only, nothing is sent.</span>
+  <label id="levelPick" hidden>Show price list as
+    <select id="level">
+      <option value="D1">dealer level D1</option>
+      <option value="D2">dealer level D2</option>
+      <option value="D3">dealer level D3</option>
+      <option value="D4">dealer level D4</option>
+      <option value="">customer without a level</option>
+    </select>
+  </label>
+</div>
+
+<div id="login" class="login">
+  <div class="login-photo"><div>
+    <h1>Customer portal</h1>
+    <p>Your prices, documents and product presentations in one place.</p>
+  </div></div>
+  <div class="login-form">
+    <div class="brand"><img src="../ucs-mark-white.png" alt="">Unified Cloud Sensors</div>
+    <form id="loginForm">
+      <h2>Log in</h2>
+      <div class="field"><label for="em">Email</label><input id="em" type="email" value="buyer@example.com" readonly></div>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" value="sample-only" readonly autocomplete="off"></div>
+      <button class="btn">Log in</button>
+      <p class="hint">No account yet? Accounts are created by UCS. Write to <a href="mailto:info@unifiedcloudsensors.com">info@unifiedcloudsensors.com</a>.</p>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand"><img src="../ucs-mark-white.png" alt="">Customer portal</div>
+    <div class="who"><span>Example Scales Ltd.</span><button class="btn ghost small" id="logout">Log out</button></div>
+  </header>
+  <div class="shell">
+    <nav class="menu" aria-label="Portal">
+      <a href="#presentations">Presentations</a>
+      <a href="#prices">Price list</a>
+      <a href="#requests">Requests</a>
+      <a href="#rma">RMA</a>
+      <a href="#documents">Documents</a>
+    </nav>
+    <main id="main" tabindex="-1">
+
+      <section id="s-presentations" hidden>
+        <h1>Presentations</h1>
+        <p class="lead">Product presentations you can open and show to your customers.</p>
+        <div class="decks">
+          <a class="deck" href="https://sensweight-bridge.unifiedcloudsensors.com/" target="_blank" rel="noopener"><img src="../sensweight.jpg" alt=""><h2>SensWEIGHT® Bridge</h2><p>Monitoring for truck scales</p><span>Open presentation</span></a>
+          <a class="deck" href="https://senssilo.unifiedcloudsensors.com/" target="_blank" rel="noopener"><img src="../senssilo.jpg" alt=""><h2>SensSILO</h2><p>Monitoring for silos</p><span>Open presentation</span></a>
+          <a class="deck" href="https://sensbelt.unifiedcloudsensors.com/" target="_blank" rel="noopener"><img src="../sensbelt.jpg" alt=""><h2>SensBELT</h2><p>Monitoring for belt scales</p><span>Open presentation</span></a>
+        </div>
+      </section>
+
+      <section id="s-prices" hidden>
+        <h1>Price list</h1>
+        <div id="priced">
+          <p class="lead">Prices in EUR without VAT. Your price already includes your discount.</p>
+          <div class="tabs" id="cats"></div>
+          <div class="scroll"><table>
+            <thead><tr><th>Product</th><th class="num">List price</th><th class="num">Discount</th><th class="num">Your price</th><th>Documents</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <div class="panel quote">
+            <div><h2>Ordering a larger quantity?</h2><p>Tell us what you need and we will prepare a quote for you.</p></div>
+            <button class="btn" data-ask="Quote for a larger quantity">Request a quote</button>
+          </div>
+        </div>
+        <div id="unpriced" hidden>
+          <p class="lead">We have not set up a price list for your company yet.</p>
+          <button class="btn" data-ask="Price list for our company">Ask for a price list</button>
+        </div>
+      </section>
+
+      <section id="s-requests" hidden>
+        <h1>Requests</h1>
+        <p class="lead">Need software, a system or a certificate? Describe it and Nikola will reply by email.</p>
+        <form id="reqForm" class="narrow">
+          <div class="field"><label for="subj">Subject</label><input id="subj" required maxlength="120" placeholder="Software for industrial weighing"></div>
+          <div class="field"><label for="msg">What do you need?</label><textarea id="msg" required maxlength="4000" placeholder="Pavone system with DAT 1400, including certificates"></textarea></div>
+          <button class="btn">Send request</button>
+        </form>
+        <div id="reqDone" class="panel narrow" hidden>
+          <h2>Request sent</h2>
+          <p>In the real portal, Nikola would now get this email:</p>
+          <div class="mail">
+            <dl><dt>To</dt><dd>Nikola</dd><dt>Reply to</dt><dd>buyer@example.com</dd><dt>Company</dt><dd>Example Scales Ltd.</dd><dt>Subject</dt><dd id="mSubj"></dd></dl>
+            <pre id="mBody"></pre>
+          </div>
+          <button class="btn ghost" id="again">Write another request</button>
+        </div>
+      </section>
+
+      <section id="s-rma" hidden>
+        <h1>RMA</h1>
+        <p class="lead">Returns and repairs are handled in our RMA system. It opens in a new tab and has its own login.</p>
+        <a class="btn" href="https://rma.utilcell.com" target="_blank" rel="noopener">Open RMA system</a>
+      </section>
+
+      <section id="s-documents" hidden>
+        <h1>Documents</h1>
+        <p class="lead">Documents between your company and UCS. Only people from your company can see them.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Document</th><th>Type</th><th>Added</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Non-disclosure agreement</b></td><td data-l="Type">NDA</td><td data-l="Added">12 Jan 2026</td><td data-l="File"><button class="linkbtn" data-dl>Download PDF</button></td></tr>
+            <tr><td><b>Distribution contract</b></td><td data-l="Type">Contract</td><td data-l="Added">3 Feb 2026</td><td data-l="File"><button class="linkbtn" data-dl>Download PDF</button></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const PAGES = ['presentations', 'prices', 'requests', 'rma', 'documents'];
+// Share of the list price. The real portal reads each level's price from
+// Raynet; it does not calculate it. This is only for the sample numbers.
+const LEVELS = { D1: .75, D2: .71, D3: .675, D4: .64 };
+// Invented products and prices. fixed = same price for everyone.
+const PRODUCTS = {
+  'Load cells': [
+    { n: 'Sample load cell A', c: 'LC-A', p: 100 },
+    { n: 'Sample load cell B', c: 'LC-B', p: 200 },
+    { n: 'Sample load cell C', c: 'LC-C', p: null },
+    { n: 'ATEX surcharge', c: 'ATEX', p: 40, fixed: true },
+  ],
+  'Accessories': [
+    { n: 'Sample mounting kit', c: 'AC-A', p: 60 },
+    { n: 'Sample junction box', c: 'AC-B', p: 120 },
+  ],
+  'Indicators': [
+    { n: 'Sample indicator A', c: 'IN-A', p: 400 },
+    { n: 'Sample indicator B', c: 'IN-B', p: null },
+  ],
+};
+let cat = 'Load cells', loggedIn = false, toastTimer;
+
+const eur = v => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(v);
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 3500);
+}
+function drawPrices() {
+  const lvl = $('#level').value;
+  $('#priced').hidden = !lvl; $('#unpriced').hidden = !!lvl;
+  if (!lvl) return;
+  $('#cats').innerHTML = Object.keys(PRODUCTS).map(k => `<button type="button" aria-pressed="${k === cat}">${k}</button>`).join('');
+  $('#rows').innerHTML = PRODUCTS[cat].map(x => {
+    const name = `<td><div><b>${x.n}</b><div class="mono">${x.c}</div></div></td>`;
+    const docs = `<td data-l="Documents">${x.fixed ? '' : '<button class="linkbtn" data-dl>Datasheet</button>'}</td>`;
+    if (x.p === null) return `<tr>${name}<td class="num" data-l="List price">On request</td><td class="num" data-l="Discount"></td><td class="num" data-l="Your price"><button class="linkbtn" data-ask="Quote: ${x.n}">Request a quote</button></td>${docs}</tr>`;
+    const k = x.fixed ? 1 : LEVELS[lvl];
+    return `<tr>${name}<td class="num" data-l="List price">${eur(x.p)}</td><td class="num" data-l="Discount">${x.fixed ? 'None' : +((1 - k) * 100).toFixed(1) + '%'}</td><td class="num yours" data-l="Your price">${eur(x.p * k)}</td>${docs}</tr>`;
+  }).join('');
+}
+function resetRequest() { $('#reqForm').hidden = false; $('#reqDone').hidden = true; }
+function route() {
+  $('#login').hidden = loggedIn; $('#app').hidden = !loggedIn;
+  const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : PAGES[0];
+  $('#levelPick').hidden = !loggedIn || page !== 'prices';
+  if (!loggedIn) return;
+  PAGES.forEach(p => $('#s-' + p).hidden = p !== page);
+  document.querySelectorAll('.menu a').forEach(a => a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (page === 'prices') drawPrices();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { route(); if (loggedIn) $('#main').focus({ preventScroll: true }); });
+$('#level').onchange = drawPrices;
+$('#loginForm').onsubmit = e => { e.preventDefault(); loggedIn = true; route(); };
+$('#logout').onclick = () => { loggedIn = false; resetRequest(); $('#reqForm').reset(); history.replaceState(null, '', '#'); route(); };
+$('#cats').onclick = e => { const b = e.target.closest('button'); if (b) { cat = b.textContent; drawPrices(); } };
+$('#reqForm').onsubmit = e => {
+  e.preventDefault();
+  $('#mSubj').textContent = $('#subj').value; $('#mBody').textContent = $('#msg').value;
+  e.target.reset(); e.target.hidden = true; $('#reqDone').hidden = false;
+};
+$('#again').onclick = () => { resetRequest(); $('#subj').focus(); };
+document.addEventListener('click', e => {
+  const ask = e.target.closest('[data-ask]');
+  if (ask) { resetRequest(); $('#subj').value = ask.dataset.ask; location.hash = 'requests'; }
+  if (e.target.closest('[data-dl]')) toast('Mock: in the real portal the PDF downloads here.');
+});
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+# UCS customer portal: plan
+
+Status: draft, 2026-12-24. Nothing is built yet.
+Source: hand-drawn sketch (photo of 2026-12-11), "Portál zákazníka".
+
+## What it is
+
+A login area for UCS customers and dealers at **`portal.unifiedcloudsensors.com`** (decided 2026-12-24, instead of buying `ucs-users.com`). The public site gets a **Login** link that leads there.
+
+## Sections
+
+| Section | Phase | What it does |
+|---|---|---|
+| Presentations | 1 | The product decks we already have: SensWEIGHT Bridge, SensSILO, SensBELT |
+| Requests | 1 | Form with subject and text (e.g. software for industrial weighing, Pavone DAT1400, certificates). Sent to Nikola by email |
+| Documents | 1 | NDA, contract and other files. Each company sees only its own |
+| RMA | 1 | Link to the existing `rma.utilcell.com` |
+| Price list | 1b, blocked | Load cells, accessories, indicators: END price, the customer's discount, their price, product documents |
+| Demo | 2 | Crossed out in the sketch, marked "Phase 2" |
+
+## The blocker: price levels
+
+The D1-D4 price lists exist in Raynet in EUR. What is missing is an agreement by Marek and Nikola on **which customer has which level** (proposal: INFRA-817, one level per dealer on the client card).
+
+The portal does not decide prices or calculate discounts. Once the level is agreed and stored in Raynet/Money, the portal reads it. So the price list is built last and nothing else waits for it.
+
+Needed to unblock:
+
+1. Marek and Nikola agree on one level per dealer.
+2. The level is stored on each client card in Raynet, in one fixed field.
+3. A decision for customers without a level: hide the price list, or show END prices. Recommended: hide it and show "contact us".
+
+## How it works
+
+- **Frontend:** static pages on S3 + CloudFront, same look as unifiedcloudsensors.com. The files hold no customer data, prices or contracts.
+- **Login:** a new Cognito user pool only for the portal. Accounts are created by us, no public sign-up. Kept separate from the `/admin/` pool and the RMA pool, so a customer account can never open either of them.
+- **Backend:** API Gateway with the built-in JWT check + Lambda, the same pattern as `/admin/`.
+- **Which company the user belongs to:** the Raynet company id, stored on the Cognito account, not editable by the user. The backend takes it only from the verified token, never from the request. If it is missing, access is refused.
+- **Documents:** private S3 bucket, one folder per company id. Downloads use links that expire after a few minutes.
+- **Requests:** emailed through SES like the contact form, with the customer's address as reply-to.
+- **Prices (1b):** a nightly job copies the Raynet price lists to a private bucket. The browser never contacts Raynet, and the API returns END plus that customer's own level only, never the other levels.
+
+Unlike `/admin/`, the portal has no IP allowlist because customers log in from anywhere. Add MFA support and rate limiting.
+
+## Price rules to respect (1b)
+
+- "Price on request" items show no number, only "Request a quote".
+- ATEX surcharge is a flat 36 EUR with no dealer discount. EX products already include it, so it is never added twice.
+- Prices are EUR only at first: CZK has END prices but no dealer levels.
+- Many large orders are sold below D4. Show a "Request a quote for larger quantities" button instead of implying the list price is final.
+
+## Steps
+
+1. Page design: login, menu, four phase 1 sections. Clickable mock without real data, for Nikola to review.
+2. Terraform: Cognito pool, API, Lambda, private bucket, certificate, CloudFront. Then DNS at Zoner.
+3. Build login + Presentations + RMA link.
+4. Build Requests and Documents.
+5. Security test: a user of company A must not be able to list or download anything of company B, and requests without a valid login must fail.
+6. Pilot with 1-2 friendly customers.
+7. Add the Login link to the public site, in EN, CS and PL. Update the privacy policy.
+8. **1b:** price list, when the levels are agreed.
+
+## Open questions
+
+- Who uploads customer documents, and who creates accounts? At first we can do it by hand in AWS. If Nikola should do it, a small admin page is needed.
+- Who are the 1-2 pilot customers?
+- RMA has its own login, so customers would sign in twice. Is that acceptable for phase 1?
+- What does the circled word next to "Portál zákazníka" in the sketch say ("Gocentrum" / "Concentrum")?
+- Legal check for storing contracts and customer accounts (GDPR, retention period).
