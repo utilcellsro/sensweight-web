@@ -1,0 +1,54 @@
+.playarea{position:relative;display:grid;justify-items:center;align-content:center;isolation:isolate;min-width:0}.skyart{position:absolute;width:104%;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:100%;background:repeating-radial-gradient(ellipse at 42% 75%,transparent 0px,transparent 23px,#e6fff91c 24px,#e6fff91c 25px,transparent 26px,transparent 48px),linear-gradient(180deg,#116675,#128d90 52%,#0b6d77 52%);z-index:-1}.skyart:before{content:'';display:block;padding-top:100%}.skyart:after{position:absolute;content:'';width:16%;padding-top:16%;border-radius:100%;background:var(--gold);top:7%;right:7%}
+.abovephone,.belowphone{color:#d6edee;position:relative;font-size:12px;line-height:1.45;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:367px}.abovephone{font-weight:bold;font-size:13px;margin:0 0 8px}.abovephone span{display:inline-flex;align-items:center}.abovephone span:before{content:'';width:8px;height:8px;background:#74f2d8;border-radius:50%;margin-right:7px}.belowphone{justify-content:center;text-align:center;margin-top:10px;max-width:98%}.expandphone{color:#e0ffff;border:0;border-bottom:1px solid #87ccc677;background:transparent;padding:4px 0;font-weight:bold}
+.hardware{position:relative;display:flex;flex-direction:column;align-items:center;width:min(100%,385px);height:clamp(550px,calc(100vh - 190px),720px);height:clamp(550px,calc(100svh - 190px),720px);border:6px solid #031c2b;box-shadow:0 0 0 2px #9fbac1,0 16px 35px #03223345;background:white;border-radius:37px;overflow:hidden;padding-top:15px}.notch{position:absolute;top:7px;height:4px;width:62px;background:#052836;border-radius:4px}#poolDemo{display:block;width:100%;flex:1;min-height:0}
+.playarea.maximized,body.solo .playarea{background:#052e40;position:fixed;inset:0;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:500;overflow:auto;align-content:center;padding:10px 16px}.maximized .skyart,body.solo .skyart{display:none}.maximized .hardware,body.solo .hardware{height:min(880px,calc(100vh - 98px));height:min(880px,calc(100dvh - 98px));width:min(100%,455px)}.maximized .abovephone,body.solo .abovephone{max-width:430px}.locked{overflow:hidden}.simlink{display:inline-block;border:0;border-bottom:1px solid #70bdb5;background:transparent;color:#006563;font-weight:bold;padding:5px 0;margin-top:12px}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url(assets/dm-0.ttf) format("truetype")}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url(assets/dm-1.ttf) format("truetype")}
+#poolDemo{--lake:url('assets/ucspool-voda.webp');--droid:url('assets/ucspool-robot.webp')}
+#aplikace{padding-top:22px;padding-bottom:38px;gap:40px}
+#aplikace .playarea{background:#052e40;isolation:isolate;border-radius:22px;padding:12px 10px 16px;overflow:hidden;font-family:DM,Arial,sans-serif}
+#aplikace .playarea.maximized{border-radius:0}
+#aplikace .skyart{width:93%;--gold:#ffdf61}
+#aplikace .abovephone{font-size:14px}
+#aplikace .expandphone{padding:6px 0}
+#aplikace .sp-voice{font-size:15px;line-height:1.55;margin-top:16px}
+#aplikace .sp-start{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sp-start .sp-outline{color:#07545c;border-color:#629a9e;background:#fff}
+.sp-start .sp-outline:hover{background:#e5f7f8}
+.sp-film{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:851px){#aplikace{grid-template-columns:1fr minmax(390px,1fr)}}
+@media(max-width:850px){#aplikace{grid-template-columns:100%;gap:24px}#aplikace .playarea:not(.maximized){order:-1;width:100%;max-width:530px;margin:auto}#aplikace .app-copy{width:100%;max-width:530px;margin:auto}#aplikace .sp-start{display:none}}
+@media(max-width:720px){
+ #aplikace{padding-top:10px}
+ #aplikace .playarea:not(.maximized){padding:3px 8px 8px;border-radius:19px}
+ #aplikace .skyart{display:none}
+ #aplikace .abovephone{width:98%;font-size:13px;margin:0 0 7px;padding:0 4px}
+ #aplikace .belowphone{font-size:12px;margin:8px 0 1px}
+ #aplikace .hardware{width:min(100%,397px);height:clamp(480px,calc(100vh - 185px),715px);height:clamp(480px,calc(100svh - 185px),715px);border-radius:25px;border-width:4px;padding-top:10px}
+ #aplikace .notch{top:5px;height:3px}
+ #aplikace .maximized .hardware{border:none;border-radius:0;height:100%;width:100%;padding:0;box-shadow:none}
+ #aplikace .maximized .notch{display:none}
+ #aplikace .playarea.maximized{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:100%;grid-template-rows:36px minmax(0,1fr) 28px;align-content:stretch;overflow:hidden}
+ #aplikace .maximized .abovephone{margin:0;width:100%;max-width:none;padding:0 13px}
+ #aplikace .maximized .belowphone{margin:0}
+}
+@media(max-width:420px){#aplikace{width:calc(100% - 14px)}#aplikace .app-copy{padding:0 11px}}
+
+@font-face{font-family:SPDM;font-weight:400;font-display:swap;src:url(assets/dm-0.ttf) format("truetype")}
+@font-face{font-family:SPDM;font-weight:700;font-display:swap;src:url(assets/dm-1.ttf) format("truetype")}
+#poolDemo{display:block;width:100%;height:auto;max-width:100%;min-width:0;position:relative;z-index:1}
+#telefon.playarea{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;isolation:isolate;min-width:0;position:relative}
+#telefon .abovephone{font:600 14px/1.3 DM,Arial,sans-serif;max-width:391px;margin:0;color:#e3f6f8;z-index:2}
+#telefon .expandphone{min-height:32px;cursor:pointer;background:transparent;color:#a6f1e7;border:0;text-decoration:underline;text-underline-offset:4px}
+#telefon.playarea.maximized{position:fixed;inset:0;z-index:2500;width:100%;max-width:none;height:100dvh;background:#072837;border-radius:0;padding:14px;overflow-y:auto;justify-content:flex-start;overscroll-behavior:contain}
+#telefon.playarea.maximized .abovephone,#telefon.playarea.show-desk .abovephone{max-width:970px}
+#aplikace:has(.show-desk),.opening2:has(.show-desk){grid-template-columns:100%;gap:16px}
+#aplikace:has(.show-desk) .app-copy,.opening2:has(.show-desk) .maincopy{display:none}
+#aplikace .playarea.show-desk:not(.maximized),.opening2 .playarea.show-desk:not(.maximized){width:100%;max-width:1080px;margin:auto}
+#telefon .skyart{pointer-events:none}
+#telefon.playarea.show-desk .skyart{display:none}
+body.locked{overflow:hidden}
+#aplikace{scroll-margin-top:72px}
+@media(max-width:720px){#aplikace .playarea:not(.maximized){padding:4px 5px 8px}#telefon.playarea.maximized{padding:8px 4px}#telefon .abovephone{width:95%;padding:0 6px}.livepool #telefon.playarea:not(.maximized){width:100%}}
+#aplikace{scroll-margin-top:0}
+#telefon.playarea:not(.maximized){scroll-margin-top:6px}

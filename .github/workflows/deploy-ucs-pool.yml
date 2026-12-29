@@ -1,0 +1,49 @@
+name: Deploy the UCS Pool website to AWS
+run-name: Deploy UCS Pool No. ${{ github.run_number }} by @${{ github.actor }}
+
+# UCS Pool product website: static files, no build step. Manual only, because it
+# is a public marketing site whose content is still being changed.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    env:
+      APP_DIR: unifiedcloudsensors/ucs-pool
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-session-name: "github-actions-ucs-pool-deploy"
+          aws-region: ${{ vars.AWS_DEFAULT_REGION }}
+          role-to-assume: ${{ vars.AWS_ACCESS_ROLE_ARN }}
+
+      - name: Sync to S3
+        run: |
+          aws s3 sync ${{ env.APP_DIR }} s3://${{ vars.UCS_POOL_SITE_S3_BUCKET }} --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation --distribution-id ${{ vars.UCS_POOL_SITE_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+
+      - name: Deployment summary
+        run: |
+          echo "## Deployment successful" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Live URL:** ${{ vars.UCS_POOL_SITE_LIVE_URL }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **S3 bucket:** \`${{ vars.UCS_POOL_SITE_S3_BUCKET }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **Deployed by:** @${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
